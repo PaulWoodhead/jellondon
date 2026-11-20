@@ -5,6 +5,7 @@ export const ui = {
   en: {
     htmlLang: 'en',
     home: '/',
+    homeLabel: 'Home',
     otherLangLabel: '日本語',
     otherLangName: 'Japanese',
     siteTitle: 'Japanese Events London',
@@ -135,6 +136,7 @@ export const ui = {
   ja: {
     htmlLang: 'ja',
     home: '/ja/',
+    homeLabel: 'ホーム',
     otherLangLabel: 'English',
     otherLangName: '英語',
     siteTitle: 'Japanese Events London · ロンドンの日本イベント',

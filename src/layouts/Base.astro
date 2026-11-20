@@ -58,9 +58,9 @@ const feedbackPath = lang === 'ja' ? '/ja/feedback/' : '/feedback/';
 
     <header class="site-header">
       <div class="wrap site-header__inner">
-        <a class="brand" href={s.home} aria-label="Japanese Events London">
+        <a class="brand" href={s.home} aria-label={`Japanese Events London: ${s.homeLabel}`}>
           <img class="brand__mark" src="/img/logo-mark.png" alt="" width="44" height="44" />
-          <span class="brand__name">Japanese Events <span>London</span></span>
+          <span class="brand__home" aria-hidden="true">{s.homeLabel}</span>
         </a>
 
         <nav class="site-nav" aria-label={lang === 'ja' ? 'メイン' : 'Main'}>

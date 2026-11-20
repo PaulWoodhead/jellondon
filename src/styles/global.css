@@ -266,17 +266,6 @@ p {
   border-radius: 50%;
 }
 
-.brand__name {
-  font-family: var(--font-display);
-  font-size: 1.4rem;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.brand__name span {
-  color: var(--red);
-}
-
 .brand:hover {
   color: var(--ink);
 }
@@ -373,11 +362,6 @@ p {
 }
 
 @media (max-width: 520px) {
-  .brand__name {
-    font-size: 1rem;
-    white-space: normal;
-    max-width: 9.5em;
-  }
   .site-header__inner {
     gap: 0.5rem;
   }
@@ -1448,4 +1432,36 @@ p {
 .event-grid.on-light {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.5rem;
+}
+
+/* "Home" button at the top left, next to the JEL logo (replaces the site name). */
+.brand__home {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #fff;
+  background: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  box-shadow: 0 4px 0 #000;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  white-space: nowrap;
+}
+
+.brand:hover .brand__home {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #000;
+}
+
+/* The site name above the hero headline: same font and size, in the
+   Japanese headline too (where the headline itself is set smaller). */
+.hero h1 .hero__name {
+  font-size: 1em;
+}
+
+.hero h1:lang(ja) .hero__name {
+  -webkit-text-stroke-width: 0.13em;
 }
