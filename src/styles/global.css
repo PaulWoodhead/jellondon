@@ -46,11 +46,6 @@
   --shadow-lift: 0 14px 0 rgba(31, 27, 24, 0.12);
 }
 
-/* Font A/B: "Original" uses the old site's heading font, without outlines. */
-:root[data-font='original'] {
-  --font-display: 'Dela Gothic One', 'Trebuchet MS', system-ui, sans-serif;
-}
-
 /* ==========================================================================
    Reset
    ========================================================================== */
@@ -151,22 +146,11 @@ p {
   text-shadow: 0 0.07em 0 var(--ink);
 }
 
-:root[data-font='original'] .display {
-  color: var(--ink);
-  -webkit-text-stroke: 0;
-  text-shadow: none;
-}
-
-:root[data-font='original'] .on-dark .display,
-:root[data-font='original'] .display--ink {
-  color: #fff;
-}
-
 .accent {
   color: var(--red);
 }
 
-:root:not([data-font='original']) .display .accent {
+.display .accent {
   color: #fff;
 }
 
@@ -1333,48 +1317,6 @@ p {
   border-top: 1px solid #4a423a;
   font-size: 0.8rem;
   color: #9c9184;
-}
-
-/* ==========================================================================
-   Font A/B switcher (temporary)
-   ========================================================================== */
-
-.font-ab {
-  position: fixed;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 60;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: var(--ink);
-  color: #fff;
-  border: 3px solid var(--gold);
-  border-radius: 999px;
-  padding: 0.3rem 0.35rem 0.3rem 0.9rem;
-  font-size: 0.8rem;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
-}
-
-.font-ab__label {
-  font-weight: 700;
-  margin-right: 0.2rem;
-}
-
-.font-ab button {
-  font: inherit;
-  font-weight: 700;
-  border: 0;
-  border-radius: 999px;
-  padding: 0.35rem 0.8rem;
-  background: transparent;
-  color: #fff;
-  cursor: pointer;
-}
-
-.font-ab button[aria-pressed='true'] {
-  background: var(--gold);
-  color: var(--ink);
 }
 
 /* ==========================================================================

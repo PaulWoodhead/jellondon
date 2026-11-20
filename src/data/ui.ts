@@ -131,7 +131,6 @@ export const ui = {
       tagline: 'Japanese gigs, culture & language exchange in London · Open to all',
       privacy: 'Privacy',
     },
-    fontAB: { label: 'Heading font', pwd: 'Paul Woods', original: 'Original' },
   },
   ja: {
     htmlLang: 'ja',
@@ -260,7 +259,6 @@ export const ui = {
       tagline: 'ロンドンで日本のライブ、文化、言語交換を · どなたでも歓迎',
       privacy: 'プライバシー',
     },
-    fontAB: { label: '見出しフォント', pwd: 'Paul Woods', original: 'オリジナル' },
   },
 } as const;
 

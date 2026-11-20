@@ -62,9 +62,9 @@ Sending options on Netlify (to decide at the start of the build):
 - Astro site built in `src/`. Events live in `src/data/events.ts`, and all other text (EN + JA) lives in `src/data/ui.ts`. Pages: home, 5 event pages, feedback, thanks (each EN + JA), privacy (EN only for now), 404.
 - Forms (all Netlify Forms, `data-netlify="true"`): `feedback`, `updates` (mailing list), `contact`. Sent by fetch in `src/scripts/forms.ts`. In `npm run dev` they only pretend to send.
 - No Turnstile: Netlify Forms can't check it. Spam protection is a honeypot (`bot-field`) plus Netlify's built-in spam filter.
-- Temporary **heading-font switcher** (bottom-left; `?font=original` or `?font=pwd`), in `src/scripts/font-ab.ts`. Remove it once Paul decides.
 - Still to do before going live: connect the repo to Netlify, turn on form detection (Netlify: Project configuration → Forms), add an email notification for form submissions, and have Paul review the wording.
 
+- **Fonts (decided 2026-11-20): Paul Woods Display with the outlined lettering for headings, buttons and labels.** Dela Gothic One is kept only as the automatic fallback for Japanese characters. Body text: Nunito, with Zen Kaku Gothic New for Japanese. The A/B switcher and the "original" style have been removed.
+
 ## Decisions still to make
-- Fonts A/B: Paul Woods Display vs Dela Gothic One for headings; body font. (Plan: build a font switcher so Paul can compare them on the real pages.)
 - Custom domain name and registrar (later).
