@@ -29,7 +29,9 @@ const line2End = line2.slice(-1);
           <span>{line1}</span>
           <span>{line2Main}<span class="accent" style="display:inline">{line2End}</span></span>
         </h1>
-        <p class="lede">{s.hero.lede}</p>
+        <div class="hero__intro">
+          {s.hero.intro.map((p) => <p class="lede">{p}</p>)}
+        </div>
         <div class="btn-row">
           <a class="btn" href="#events">{s.hero.ctaEvents}</a>
           <a class="btn btn--ghost" href="#updates">{s.hero.ctaUpdates}</a>

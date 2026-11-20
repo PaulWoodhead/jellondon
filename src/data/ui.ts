@@ -16,7 +16,11 @@ export const ui = {
     hero: {
       eyebrow: 'ロンドンで日本を楽しもう · Enjoy Japan in London',
       title: ['Gigs, culture', '& make new friends.'],
-      lede: 'Live Japanese music nights and friendly Japanese–English language exchange meetups across London. Fluent, learning, or just curious: everyone is welcome.',
+      // Introduction under the headline (first draft, 2026-11-20).
+      intro: [
+        'A friendly London community for anyone with a genuine interest in Japan, and for Japanese people in the UK who want to practise English and discover more about Britain and Europe. Come along to practise Japanese or English, swap travel stories, and talk music, manga, anime, history and everything in between.',
+        'We also put on live music nights, with bands over from Japan and Japanese musicians living here, and lend a hand with theatre, dance and other cultural events.',
+      ],
       ctaEvents: 'See upcoming events',
       ctaUpdates: 'Get event updates',
       badge: 'Open to all · どなたでも歓迎',
@@ -139,7 +143,10 @@ export const ui = {
     hero: {
       eyebrow: 'Enjoy Japan in London · ロンドンで日本を楽しもう',
       title: ['ライブ、文化、', 'そして新しい仲間。'],
-      lede: 'ロンドン各地で開催する日本の音楽ライブと、気軽に参加できる日英言語交換ミートアップ。日本語ネイティブの方も、英語を練習したい方も、ちょっと興味があるだけの方も、どなたでも大歓迎です。',
+      intro: [
+        '日本に興味のある方と、イギリスで暮らす日本人のための、ロンドンのフレンドリーなコミュニティです。日本語や英語の練習、旅の思い出話、音楽・マンガ・アニメ・歴史の話まで、気軽に楽しめます。英語を練習したい方、イギリスやヨーロッパをもっと知りたい方も大歓迎です。',
+        'また、日本から来るバンドやイギリス在住の日本人ミュージシャンによるライブを企画・告知しているほか、演劇やダンスなどの文化イベントにも協力しています。',
+      ],
       ctaEvents: 'イベント一覧を見る',
       ctaUpdates: 'イベント情報を受け取る',
       badge: 'どなたでも歓迎 · Open to all',
