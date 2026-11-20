@@ -1,0 +1,70 @@
+# Japanese Events London (JEL): project brief
+
+Owner: Paul Woods, organiser of Japanese Events London and the London Japanese Language Meetup Group. Paul isn't a developer: explain in plain language, give exact dashboard click paths, and confirm before anything that goes live (pushing deploys).
+
+## What the site is
+An events and Japanese–English language exchange site: live Japanese music nights (City Pop, J-Rock, Enka, shamisen, visual-kei) and monthly meetups (Nordic Bar, 25 Newman St, W1T 1PN). Bilingual: English at `/` and Japanese at `/ja`, plus a page for each event.
+
+- Current live version: https://japanese-events-london.netlify.app/ (Netlify). A built React/Vite app. **The source code isn't on GitHub**, only the built output is online.
+- A custom domain will be attached later (name and registrar to confirm).
+- Social links: Meetup (meetup.com/japanese-34), Instagram (@japanese_events_london), Facebook (Japanese-English Meetup London).
+
+## Goals (from Paul, 2026-11-20)
+1. Start afresh in this folder as a new project.
+2. Bring in the look of paulwoodsbooks.com (C:\Projects\Paulwoodsbooks): especially Paul's custom **Paul Woods Display** font and the outlined lettering style. Paul likes those fonts best, but wants to A/B against the original.
+3. A feedback form like paulwoodsbooks.com's (rating 1–10, free-text questions, optional name, opt-in email list, privacy notice, Turnstile, OWASP-minded Worker). The wording will be adapted later.
+4. No downloads for now.
+
+## What's in this folder
+- `design/original-site/`: snapshot of the current Netlify site (captured 2026-11-20)
+  - `site/`: all pages (EN + JA, 5 events each), CSS, JS, images, logo
+  - `original-text.md`: all visible text, EN and JA, page by page
+  - `fonts/`: the original fonts, Dela Gothic One (headings) and Zen Kaku Gothic New (body), full Japanese versions, OFL licence
+  - `screenshots/`: full-page captures of home (EN, JA) and an event page
+- `design/fonts/paul-woods-display/`: Paul Woods Display source images, TTF and build tool
+- `design/paulwoodsbooks-palette.html`: colour palettes from the Japan Colouring Book cover
+- `starter-from-paulwoodsbooks/`: reusable code **for reference, not wired up yet**: global.css, Base.astro, feedback/privacy/404 pages, worker/index.ts (feedback endpoint), wrangler.jsonc, _headers, woff2 font.
+
+## Important technical notes
+- **Paul Woods Display has Latin characters only (A–Z, a–z, 0–9, punctuation). It has no Japanese.** In font stacks, put a Japanese font after it (e.g. `'Paul Woods Display', 'Dela Gothic One', …`) so Japanese text falls back automatically character by character.
+- The feedback Worker in the starter kit has paulwoodsbooks-specific values (SITE_HOSTS, SEND_FROM, Turnstile site key, email). These must be changed for JEL. Turnstile needs a new widget and secret for this site.
+- The starter kit's Worker and wrangler.jsonc are Cloudflare-specific. On Netlify, use a Netlify Function (netlify/functions/) and `netlify.toml`. `public/_headers` works on Netlify as is (the CSP must then allow Netlify's own scripts if Netlify features add any). Netlify CLI (`netlify login`, then `netlify link`) lets Claude check deploys and set environment variables.
+
+## Decided (2026-11-20)
+- **Hosting: Netlify.** Paul already has a Netlify account and the existing site there.
+- **Address: https://japanese-events-london.netlify.app/** for now. A custom domain comes later.
+- **Code: GitHub repo `PaulWoodhead/jellondon`.** It exists and is empty, and git on this PC already has access. Connect it to the existing Netlify site, so each push deploys. Replacing the current drag-and-drop/built version is expected.
+- **Framework: Astro**, rebuilt from the saved text and images in design/original-site/.
+
+### Feedback form (event feedback)
+Fields:
+1. **Which event?** Dropdown built from the event list, plus "Other". Pre-select it when the form is opened from an event page.
+2. **Rate the event:** 1–10 (required)
+3. **What did you enjoy?** (optional)
+4. **What didn't you like?** (optional)
+5. **What are your thoughts on the venue?** (optional)
+6. **Would you like to subscribe to the mailing list?** Yes/No, nothing pre-selected (UK GDPR/PECR opt-in). The email box is always shown, typing in it selects Yes, and choosing No clears it.
+7. Optional name, honeypot, Turnstile, privacy notice. The wording will be adapted later.
+
+Sending options on Netlify (to decide at the start of the build):
+- **A. Netlify Forms.** Simplest: built in, with spam filtering and email notifications to Paul. But submissions are **stored in the Netlify dashboard**, so the privacy notice must say so ("kept by our host Netlify and deleted after review").
+- **B. Netlify Function + Turnstile + email service (e.g. Resend).** Same approach as paulwoodsbooks: nothing stored. Needs a Resend account, a verified sending domain (or Resend's test sender at first) and an API key as a Netlify environment variable. The validation and cleaning code can be ported from starter-from-paulwoodsbooks/worker/index.ts.
+
+### Decided at build start (2026-11-20)
+- **Feedback sending: A, Netlify Forms.** The privacy notice must say that submissions are kept by Netlify and deleted after review. We can move to B later.
+- **"Join us" / "Get event updates": an email sign-up form** on the site, also sent through Netlify Forms. Opt-in only, with a privacy notice.
+- **Colours: blend JEL's red/white/black with the paulwoodsbooks palette** (design/paulwoodsbooks-palette.html).
+- **Git: the repo holds the new Astro source only.** Don't push the old built site; it's kept in design/original-site/ for reference.
+
+- **Look (Paul's feedback 2026-11-20):** keep JEL's red and black elements, on the warmer paulwoodsbooks cream backgrounds, with its chunky borders and buttons.
+
+## Build status (2026-11-20)
+- Astro site built in `src/`. Events live in `src/data/events.ts`, and all other text (EN + JA) lives in `src/data/ui.ts`. Pages: home, 5 event pages, feedback, thanks (each EN + JA), privacy (EN only for now), 404.
+- Forms (all Netlify Forms, `data-netlify="true"`): `feedback`, `updates` (mailing list), `contact`. Sent by fetch in `src/scripts/forms.ts`. In `npm run dev` they only pretend to send.
+- No Turnstile: Netlify Forms can't check it. Spam protection is a honeypot (`bot-field`) plus Netlify's built-in spam filter.
+- Temporary **heading-font switcher** (bottom-left; `?font=original` or `?font=pwd`), in `src/scripts/font-ab.ts`. Remove it once Paul decides.
+- Still to do before going live: connect the repo to Netlify, turn on form detection (Netlify: Project configuration → Forms), add an email notification for form submissions, and have Paul review the wording.
+
+## Decisions still to make
+- Fonts A/B: Paul Woods Display vs Dela Gothic One for headings; body font. (Plan: build a font switcher so Paul can compare them on the real pages.)
+- Custom domain name and registrar (later).

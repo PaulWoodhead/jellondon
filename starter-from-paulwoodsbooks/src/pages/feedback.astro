@@ -1,0 +1,239 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const books = (await getCollection('books')).sort((a, b) => a.data.order - b.data.order);
+
+// Cloudflare Turnstile site key (public by design). The dev server uses Cloudflare's
+// always-pass test key so the form can be tried locally.
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGK1eaMAPi330VDZ';
+const siteKey =
+  import.meta.env.DEV || TURNSTILE_SITE_KEY.startsWith('REPLACE') ? '1x00000000000000000000AA' : TURNSTILE_SITE_KEY;
+
+// Field limits. The server enforces the same limits; these just help people as they type.
+const TEXT_MAX = 2000;
+const questions = [
+  { name: 'liked', label: 'What did you like about the book?' },
+  { name: 'disliked', label: 'Was there anything you disliked?' },
+  { name: 'change', label: "Is there anything you'd like to see changed?" },
+  { name: 'similar', label: 'Is there a similar book you would like to see?' },
+];
+---
+
+<Base
+  title="Feedback — Paul Woods Books"
+  description="Tell me what you thought of the books. Anonymous unless you choose to give your name."
+>
+  <section class="section">
+    <div class="wrap" style="max-width: 760px;">
+      <p class="eyebrow">Your thoughts</p>
+      <h1>Give feedback</h1>
+      <p class="lede">
+        I read every response. Answer as much or as little as you like. You don't need to give your
+        name.
+      </p>
+
+      <form id="feedback-form" class="form" method="post" action="/api/feedback" novalidate>
+        <!-- Which book -->
+        <div class="field">
+          <label for="book">Which book is this about?</label>
+          <select id="book" name="book" required>
+            <option value="" disabled selected>Choose a book…</option>
+            {books.map((b) => <option value={b.data.title} data-id={b.id}>{b.data.title}</option>)}
+            <option value="general">General feedback (not about a specific book)</option>
+            <option value="other">Other…</option>
+          </select>
+          <div class="field" id="book-other-wrap" hidden>
+            <label for="bookOther">Book title</label>
+            <input id="bookOther" name="bookOther" type="text" maxlength="150" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- Rating -->
+        <fieldset class="field">
+          <legend>How would you rate it? <span class="hint">1 = poor, 10 = excellent</span></legend>
+          <div class="rating">
+            {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+              <label class="rating__opt">
+                <input type="radio" name="rating" value={n} required />
+                <span>{n}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- Free-text questions -->
+        {questions.map((q) => (
+          <div class="field">
+            <label for={q.name}>{q.label} <span class="hint">Optional</span></label>
+            <textarea id={q.name} name={q.name} rows="4" maxlength={TEXT_MAX}></textarea>
+          </div>
+        ))}
+
+        <!-- Name -->
+        <div class="field">
+          <label for="name">Your name <span class="hint">Optional. Leave blank to stay anonymous.</span></label>
+          <input id="name" name="name" type="text" maxlength="100" autocomplete="name" />
+        </div>
+
+        <!-- Email list (opt-in, nothing pre-selected) -->
+        <fieldset class="field">
+          <legend>Would you like to join our email list?</legend>
+          <p class="hint" style="margin: 0 0 0.6rem;">Occasional news about new books and free extras. Unsubscribe any time.</p>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="subscribe" value="yes" required /> Yes</label>
+            <label class="choice"><input type="radio" name="subscribe" value="no" required /> No</label>
+          </div>
+          <div class="field" id="email-wrap">
+            <label for="email">Your email address <span class="hint">Only needed if you choose Yes</span></label>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" />
+          </div>
+        </fieldset>
+
+        <!-- Honeypot: hidden from people, bots tend to fill it in -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <!-- Cloudflare Turnstile human check -->
+        <div class="cf-turnstile" data-sitekey={siteKey} data-theme="light"></div>
+
+        <!-- Privacy notice -->
+        <div class="notice">
+          <h2>How we use your feedback</h2>
+          <p>
+            Your answers are used only to improve our books and plan new ones. You don't need to give
+            your name. If you do, it's used only to know who the feedback came from.
+          </p>
+          <p>
+            Your feedback is sent privately to Paul Woods by email. It isn't stored on this website,
+            added to any database, shared with anyone else, or used for marketing. We delete it once
+            it has been reviewed, and within 12 months at the latest.
+          </p>
+          <p>
+            <strong>If you join our email list</strong>, we keep your email address (and name, if you
+            gave one) only to send you news about new books and free extras. You can unsubscribe at
+            any time, and we'll delete your details.
+          </p>
+          <p style="margin-bottom: 0;">
+            Paul Woods (Mata Ne Publishing) is responsible for this information under UK data
+            protection law. To ask what we hold about you or to have it deleted, email
+            paulwoodsai@gmail.com. Full details are in our <a href="/privacy/">privacy notice</a>.
+          </p>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn" type="submit" id="submit-btn">Send feedback</button>
+          <p id="form-status" class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  const form = document.getElementById('feedback-form') as HTMLFormElement;
+  const book = document.getElementById('book') as HTMLSelectElement;
+  const bookOtherWrap = document.getElementById('book-other-wrap') as HTMLElement;
+  const bookOther = document.getElementById('bookOther') as HTMLInputElement;
+  const emailWrap = document.getElementById('email-wrap') as HTMLElement;
+  const email = document.getElementById('email') as HTMLInputElement;
+  const status = document.getElementById('form-status') as HTMLElement;
+  const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+
+  // Pre-select a book when arriving from a book page (?book=book-1). Only known values are accepted.
+  const wanted = new URLSearchParams(location.search).get('book');
+  const match = [...book.options].find((o) => wanted && o.dataset.id === wanted);
+  if (match) book.value = match.value;
+
+  const resetHumanCheck = () => (window as any).turnstile?.reset();
+
+  const syncBookOther = () => {
+    const show = book.value === 'other';
+    bookOtherWrap.hidden = !show;
+    bookOther.required = show;
+  };
+  book.addEventListener('change', syncBookOther);
+  syncBookOther();
+
+  const subscribeYes = form.querySelector('input[name="subscribe"][value="yes"]') as HTMLInputElement;
+
+  // Email box is always shown. "No" clears and greys it out; "Yes" makes it required.
+  const syncEmail = () => {
+    const choice = (form.elements.namedItem('subscribe') as RadioNodeList).value;
+    const no = choice === 'no';
+    email.required = choice === 'yes';
+    email.disabled = no;
+    emailWrap.classList.toggle('is-off', no);
+    if (no) email.value = '';
+  };
+  form.querySelectorAll('input[name="subscribe"]').forEach((el) => el.addEventListener('change', syncEmail));
+
+  // Starting to type an email address counts as choosing "Yes".
+  email.addEventListener('input', () => {
+    if (email.value.trim() && !subscribeYes.checked) {
+      subscribeYes.checked = true;
+      syncEmail();
+    }
+  });
+  syncEmail();
+
+  const say = (msg: string, kind: 'ok' | 'error' | '' = '') => {
+    status.textContent = msg;
+    status.dataset.kind = kind;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    say('');
+
+    if (!form.checkValidity()) {
+      const firstBad = form.querySelector(':invalid') as HTMLElement | null;
+      firstBad?.focus();
+      if (!book.value) say('Please choose which book this is about.', 'error');
+      else if (book.value === 'other' && !bookOther.value.trim()) say('Please type the book title.', 'error');
+      else if (!(form.elements.namedItem('rating') as RadioNodeList).value) say('Please choose a rating from 1 to 10.', 'error');
+      else if (!(form.elements.namedItem('subscribe') as RadioNodeList).value) say('Please choose Yes or No for the email list.', 'error');
+      else if (email.required) say('Please enter a valid email address.', 'error');
+      else say('Please check the form and try again.', 'error');
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (!data['cf-turnstile-response']) {
+      say('Please wait a moment for the security check to finish, then try again.', 'error');
+      return;
+    }
+    submitBtn.disabled = true;
+    say('Sending…');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) {
+        form.reset();
+        syncBookOther();
+        syncEmail();
+        say('Thank you! Your feedback has been sent.', 'ok');
+      } else if (res.status === 404 || res.status === 503) {
+        say("Sending isn't switched on yet. Please try again later.", 'error');
+      } else if (res.status === 403) {
+        say("We couldn't confirm the security check. Please try again.", 'error');
+      } else if (res.status === 429) {
+        say('Too many submissions. Please wait a few minutes and try again.', 'error');
+      } else {
+        say('Sorry, something went wrong. Please try again later.', 'error');
+      }
+    } catch {
+      say('Sorry, your feedback could not be sent. Please check your connection and try again.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      resetHumanCheck(); // each token can only be used once
+    }
+  });
+</script>

@@ -1,0 +1,210 @@
+---
+// Event feedback form, sent through Netlify Forms (form name: "feedback").
+// Wording is a first draft, to be adapted later.
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../data/events';
+import { sortedEvents } from '../data/events';
+import { formMsgs, t } from '../data/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const hp = t(lang).form.honeypot;
+const TEXT_MAX = 2000;
+
+const text = {
+  en: {
+    title: 'Event feedback',
+    description: 'Tell us what you thought of one of our nights. Anonymous unless you choose to give your name.',
+    eyebrow: 'ご感想 · Your thoughts',
+    h1: 'How was the night?',
+    lede: 'Paul reads every response. Answer as much or as little as you like. You don’t need to give your name.',
+    event: 'Which event?',
+    choose: 'Choose an event…',
+    other: 'Other…',
+    otherLabel: 'Which event was it?',
+    rating: 'Rate the event',
+    ratingHint: '1 = poor, 10 = excellent',
+    optional: 'Optional',
+    questions: [
+      { name: 'enjoyed', label: 'What did you enjoy?' },
+      { name: 'disliked', label: 'What didn’t you like?' },
+      { name: 'venue', label: 'What are your thoughts on the venue?' },
+    ],
+    name: 'Your name',
+    nameHint: 'Optional. Leave blank to stay anonymous.',
+    subscribe: 'Would you like to subscribe to the mailing list?',
+    subscribeHint: 'We’ll email you when new gigs and meetup dates are announced. Unsubscribe any time.',
+    yes: 'Yes',
+    no: 'No',
+    email: 'Your email address',
+    emailHint: 'Only needed if you choose Yes',
+    noticeTitle: 'How we use your feedback',
+    notice: [
+      'Your answers are used only to improve our events and plan new ones. You don’t need to give your name. If you do, it’s used only to know who the feedback came from.',
+      'Your feedback is sent to Paul Woods, the organiser of Japanese Events London. It is kept in the form inbox of our website host, Netlify, until it has been reviewed, then deleted, within 12 months at the latest. It isn’t shared with anyone else or used for marketing.',
+      'If you join our mailing list, we keep your email address (and name, if you gave one) only to send you event news. You can unsubscribe at any time, and we’ll delete your details.',
+    ],
+    noticeMore: 'Full details are in our',
+    privacyLink: 'privacy notice',
+    submit: 'Send feedback',
+    ok: 'Thank you! Your feedback has been sent.',
+    needEvent: 'Please choose which event this is about.',
+    needOther: 'Please tell us which event it was.',
+    needRating: 'Please choose a rating from 1 to 10.',
+    needSubscribe: 'Please choose Yes or No for the mailing list.',
+  },
+  ja: {
+    title: 'イベントのご感想',
+    description: 'イベントのご感想をお聞かせください。お名前は任意です。',
+    eyebrow: 'Your thoughts · ご感想',
+    h1: 'イベントはいかがでしたか?',
+    lede: 'いただいたご感想はすべてポールが読んでいます。答えられる質問だけで大丈夫です。お名前は任意です。',
+    event: 'どのイベントですか?',
+    choose: 'イベントを選んでください…',
+    other: 'その他…',
+    otherLabel: 'イベント名',
+    rating: 'イベントの評価',
+    ratingHint: '1 = 良くない、10 = 最高',
+    optional: '任意',
+    questions: [
+      { name: 'enjoyed', label: '楽しかったことは何ですか?' },
+      { name: 'disliked', label: '良くなかった点はありますか?' },
+      { name: 'venue', label: '会場についてのご意見をお聞かせください。' },
+    ],
+    name: 'お名前',
+    nameHint: '任意。空欄なら匿名になります。',
+    subscribe: 'メーリングリストに登録しますか?',
+    subscribeHint: '新しいライブやミートアップの日程をメールでお知らせします。いつでも配信停止できます。',
+    yes: 'はい',
+    no: 'いいえ',
+    email: 'メールアドレス',
+    emailHint: '「はい」を選んだ場合のみ',
+    noticeTitle: 'ご感想の取り扱いについて',
+    notice: [
+      'いただいた回答は、イベントの改善と今後の企画のためにのみ使用します。お名前は任意です。ご記入いただいた場合は、どなたからのご感想かを知るためにのみ使用します。',
+      'ご感想は Japanese Events London の主催者ポール・ウッズに送られます。確認が済むまでウェブサイトのホスティング会社 Netlify のフォーム受信箱に保管され、確認後(遅くとも12か月以内)に削除します。第三者と共有したり、宣伝に使用したりすることはありません。',
+      'メーリングリストに登録された場合、メールアドレス(とご記入いただいたお名前)はイベント情報の送信にのみ使用します。いつでも配信停止でき、その際は情報を削除します。',
+    ],
+    noticeMore: '詳しくは',
+    privacyLink: 'プライバシーポリシー(英語)',
+    submit: '送信する',
+    ok: 'ありがとうございます!ご感想を送信しました。',
+    needEvent: 'どのイベントについてか選んでください。',
+    needOther: 'イベント名を入力してください。',
+    needRating: '1〜10の評価を選んでください。',
+    needSubscribe: 'メーリングリストについて「はい」か「いいえ」を選んでください。',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={text.title} description={text.description}>
+  <section class="section">
+    <div class="wrap" style="max-width: 780px;">
+      <p class="eyebrow">{text.eyebrow}</p>
+      <h1 class="display">{text.h1}</h1>
+      <p class="lede">{text.lede}</p>
+
+      <form
+        id="feedback-form"
+        class="form form--spaced"
+        name="feedback"
+        method="post"
+        action={lang === 'ja' ? '/ja/thanks/' : '/thanks/'}
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        novalidate
+        {...formMsgs(lang, text.ok)}
+        data-msg-need-event={text.needEvent}
+        data-msg-need-other={text.needOther}
+        data-msg-need-rating={text.needRating}
+        data-msg-need-subscribe={text.needSubscribe}
+        data-msg-email-bad={t(lang).form.emailBad}
+      >
+        <input type="hidden" name="form-name" value="feedback" />
+        <input type="hidden" name="language" value={lang} />
+        <div class="hp" aria-hidden="true">
+          <label>{hp} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        <!-- 1. Which event -->
+        <div class="field">
+          <label for="event">{text.event}</label>
+          <select id="event" name="event" required>
+            <option value="" disabled selected>{text.choose}</option>
+            {sortedEvents.map((e) => <option value={e.slug}>{e.dateLabel[lang]} · {e.title[lang]}</option>)}
+            <option value="other">{text.other}</option>
+          </select>
+          <div class="field" id="event-other-wrap" hidden>
+            <label for="eventOther">{text.otherLabel}</label>
+            <input id="eventOther" name="eventOther" type="text" maxlength="150" autocomplete="off" />
+          </div>
+        </div>
+
+        <!-- 2. Rating -->
+        <fieldset class="field">
+          <legend>{text.rating} <span class="hint">{text.ratingHint}</span></legend>
+          <div class="rating">
+            {
+              Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+                <label class="rating__opt">
+                  <input type="radio" name="rating" value={n} required />
+                  <span>{n}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <!-- 3–5. Free-text questions -->
+        {
+          text.questions.map((q) => (
+            <div class="field">
+              <label for={q.name}>
+                {q.label} <span class="hint">{text.optional}</span>
+              </label>
+              <textarea id={q.name} name={q.name} rows="4" maxlength={TEXT_MAX} />
+            </div>
+          ))
+        }
+
+        <!-- Name -->
+        <div class="field">
+          <label for="name">{text.name} <span class="hint">{text.nameHint}</span></label>
+          <input id="name" name="name" type="text" maxlength="100" autocomplete="name" />
+        </div>
+
+        <!-- 6. Mailing list: opt-in, nothing pre-selected -->
+        <fieldset class="field">
+          <legend>{text.subscribe}</legend>
+          <p class="hint" style="margin: 0 0 0.6rem;">{text.subscribeHint}</p>
+          <div class="choice-row">
+            <label class="choice"><input type="radio" name="subscribe" value="yes" required /> {text.yes}</label>
+            <label class="choice"><input type="radio" name="subscribe" value="no" required /> {text.no}</label>
+          </div>
+          <div class="field" id="email-wrap">
+            <label for="email">{text.email} <span class="hint">{text.emailHint}</span></label>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" />
+          </div>
+        </fieldset>
+
+        <!-- Privacy notice -->
+        <div class="notice">
+          <h2>{text.noticeTitle}</h2>
+          {text.notice.map((p) => <p>{p}</p>)}
+          <p style="margin-bottom: 0;">
+            {text.noticeMore} <a href="/privacy/">{text.privacyLink}</a>{lang === 'ja' ? 'をご覧ください。' : '.'}
+          </p>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn" type="submit">{text.submit}</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script src="../scripts/feedback.ts"></script>

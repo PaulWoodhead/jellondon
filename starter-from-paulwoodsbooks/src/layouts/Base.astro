@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'The books of Paul Woods — what they are about, where to buy them, and free extras for readers.' } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(path, Astro.site)} />
+
+    <link rel="preload" href="/fonts/PaulWoodsDisplay.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href="/" aria-label="Paul Woods Books, home">
+          <span class="brand__home" aria-hidden="true">Home</span>
+          <span class="display display--blue">Paul Woods Books</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+          <a href="/books/" aria-current={path.startsWith('/books') ? 'page' : undefined}>Books</a>
+          <a href="/downloads/" aria-current={path.startsWith('/downloads') ? 'page' : undefined}>Downloads</a>
+          <a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>About</a>
+          <a href="/feedback/" aria-current={path.startsWith('/feedback') ? 'page' : undefined}>Feedback</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="site-footer__inner">
+          <div>
+            <p class="site-footer__brand">Paul Woods Books</p>
+            <p class="site-footer__small">Books, and a few extras for readers.</p>
+          </div>
+          <ul class="site-footer__links">
+            <li><a href="/books/">Books</a></li>
+            <li><a href="/downloads/">Downloads</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/feedback/">Feedback</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+          </ul>
+        </div>
+        <p class="site-footer__legal">
+          &copy; {new Date().getFullYear()} Paul Woods. All artwork and text on this site are the property of the author.
+          Amazon and Kindle are trademarks of Amazon.com, Inc. or its affiliates.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

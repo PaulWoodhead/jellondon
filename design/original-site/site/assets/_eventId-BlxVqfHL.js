@@ -1,0 +1,1 @@
+import{i as e,r as t}from"./index-DxDEuE9q.js";import{k as n}from"./HomePage-B6qC5OiB.js";var r=n();function i(){let{event:n,isPast:i}=t.useLoaderData();return(0,r.jsx)(e,{event:n,isPast:i})}export{i as component};

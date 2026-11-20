@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import type { Lang } from '../data/events';
+import { t, otherLangPath } from '../data/ui';
+import { links } from '../data/events';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const { lang, title, description, image } = Astro.props;
+const s = t(lang);
+const path = Astro.url.pathname;
+const fullTitle = title ? `${title} · Japanese Events London` : s.siteTitle;
+const desc = description ?? s.siteDescription;
+const canonical = new URL(path, Astro.site);
+const altPath = otherLangPath(lang, path);
+const enPath = lang === 'en' ? path : altPath;
+const jaPath = lang === 'ja' ? path : altPath;
+// Section links point at the home page of the same language.
+const homeHash = (id: string) => `${s.home}#${id}`;
+const feedbackPath = lang === 'ja' ? '/ja/feedback/' : '/feedback/';
+---
+
+<!doctype html>
+<html lang={s.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+    <link rel="alternate" hreflang="ja" href={new URL(jaPath, Astro.site)} />
+    <link rel="icon" href="/img/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#faf3e3" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Japanese Events London" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image ?? '/img/logo.jpg', Astro.site)} />
+
+    <link rel="preload" href="/fonts/PaulWoodsDisplay.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{s.skip}</a>
+
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a class="brand" href={s.home} aria-label="Japanese Events London">
+          <img class="brand__mark" src="/img/logo-mark.png" alt="" width="44" height="44" />
+          <span class="brand__name">Japanese Events <span>London</span></span>
+        </a>
+
+        <nav class="site-nav" aria-label={lang === 'ja' ? 'メイン' : 'Main'}>
+          <a href={homeHash('events')}>{s.nav.events}</a>
+          <a href={homeHash('join')}>{s.nav.join}</a>
+          <a href={homeHash('about')}>{s.nav.about}</a>
+          <a href={feedbackPath} aria-current={path.startsWith(feedbackPath) ? 'page' : undefined}>{s.nav.feedback}</a>
+          <a href={homeHash('contact')}>{s.nav.contact}</a>
+        </nav>
+
+        <div class="site-header__actions">
+          <a class="lang-switch" href={altPath} hreflang={lang === 'en' ? 'ja' : 'en'} lang={lang === 'en' ? 'ja' : 'en'}>
+            <span class="dot" aria-hidden="true"></span>{s.otherLangLabel}
+          </a>
+          <a class="btn btn--small" href={homeHash('updates')}>{s.joinUs}</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <div class="site-footer__brand">
+          <img src="/img/logo-mark.png" alt="" width="56" height="56" />
+          <div>
+            <p class="site-footer__name">Japanese Events London</p>
+            <p class="site-footer__small">{s.footer.tagline}</p>
+          </div>
+        </div>
+        <ul class="site-footer__links">
+          <li><a href={links.instagram} rel="noopener">Instagram</a></li>
+          <li><a href={links.facebook} rel="noopener">Facebook</a></li>
+          <li><a href={links.meetup} rel="noopener">Meetup</a></li>
+          <li><a href={feedbackPath}>{s.nav.feedback}</a></li>
+          <li><a href="/privacy/">{s.footer.privacy}</a></li>
+        </ul>
+      </div>
+      <div class="wrap">
+        <p class="site-footer__legal">&copy; {new Date().getFullYear()} Japanese Events London</p>
+      </div>
+    </footer>
+
+    <!-- Temporary: lets Paul compare heading fonts. Remove once decided. -->
+    <div class="font-ab" role="group" aria-label={s.fontAB.label}>
+      <span class="font-ab__label">{s.fontAB.label}</span>
+      <button type="button" data-font-choice="pwd">{s.fontAB.pwd}</button>
+      <button type="button" data-font-choice="original">{s.fontAB.original}</button>
+    </div>
+    <script src="../scripts/font-ab.ts"></script>
+    <script src="../scripts/forms.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+import type { EventItem, Lang } from '../data/events';
+
+interface Props {
+  event: EventItem;
+  lang: Lang;
+}
+const { event: e, lang } = Astro.props;
+const href = `${lang === 'ja' ? '/ja' : ''}/events/${e.slug}/`;
+---
+
+<a class="event-card" href={href}>
+  <img src={e.image} alt={e.alt[lang]} loading="lazy" decoding="async" width="400" height="300" />
+  <span class="event-card__body">
+    <span class="event-card__date">{e.dateLabel[lang]}</span>
+    <span class="event-card__title">{e.title[lang]}</span>
+    <span class="event-card__venue">{e.venue}</span>
+  </span>
+</a>

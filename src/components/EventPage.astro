@@ -1,0 +1,107 @@
+---
+// One event's page, shared by English (/events/…) and Japanese (/ja/events/…).
+import Base from '../layouts/Base.astro';
+import type { EventItem, Lang } from '../data/events';
+import { isPast, mapsUrl } from '../data/events';
+import { t } from '../data/ui';
+
+interface Props {
+  lang: Lang;
+  event: EventItem;
+}
+const { lang, event: e } = Astro.props;
+const s = t(lang);
+const past = isPast(e);
+const prefix = lang === 'ja' ? '/ja' : '';
+const feedbackHref = `${prefix}/feedback/?event=${e.slug}`;
+---
+
+<Base lang={lang} title={e.title[lang]} description={e.description[lang]} image={e.image}>
+  <section class="section">
+    <div class="wrap">
+      <a class="back-link" href={`${s.home}#events`}>{s.event.back}</a>
+
+      <div class="event-detail">
+        <div class="event-detail__poster">
+          <img src={e.image} alt={e.alt[lang]} width="600" height="600" />
+        </div>
+
+        <div>
+          <p>
+            <span class="tag tag--red">{s.event.kind[e.kind]}</span>
+            <span class="tag">{past ? s.event.past : s.event.upcoming}</span>
+          </p>
+          <h1 class="display">{e.title[lang]}</h1>
+
+          <dl class="facts">
+            <div>
+              <dt>{s.event.when}</dt>
+              <dd>{e.time[lang]}</dd>
+            </div>
+            <div>
+              <dt>{s.event.where}</dt>
+              <dd>
+                <strong>{e.venue}</strong>
+                {e.address}
+                <br />
+                <a href={mapsUrl(e)} rel="noopener">{s.event.maps}</a>
+              </dd>
+            </div>
+          </dl>
+
+          <p>{e.description[lang]}</p>
+
+          {
+            e.lineup && (
+              <>
+                <h2 style="font-size: 1.4rem;">{s.event.lineup}</h2>
+                <ul class="lineup">
+                  {e.lineup.map((a) => (
+                    <li>{a}</li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+
+          <p>
+            {
+              lang === 'ja' ? (
+                <>
+                  <a href={e.meetupUrl} rel="noopener">Meetup</a>にも掲載しています。
+                </>
+              ) : (
+                <>
+                  {s.event.alsoListed} <a href={e.meetupUrl} rel="noopener">Meetup</a>.
+                </>
+              )
+            }
+          </p>
+
+          {
+            past ? (
+              <>
+                <div class="box">
+                  <h2 style="font-size: 1.4rem;">{s.event.feedbackTitle}</h2>
+                  <p>{s.event.feedbackText}</p>
+                  <a class="btn" href={feedbackHref}>{s.event.feedbackCta}</a>
+                </div>
+                <div class="box">
+                  <h2 style="font-size: 1.4rem;">{s.event.finishedTitle}</h2>
+                  <p>{s.event.finishedText}</p>
+                  <a class="btn btn--ghost" href={`${s.home}#updates`}>{s.event.updatesCta}</a>
+                </div>
+              </>
+            ) : (
+              <div class="box">
+                <h2 style="font-size: 1.4rem;">{s.event.rsvpTitle}</h2>
+                <p>{s.event.rsvpText}</p>
+                <a class="btn" href={e.meetupUrl} rel="noopener">{s.event.rsvpCta}</a>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

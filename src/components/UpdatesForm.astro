@@ -1,0 +1,56 @@
+---
+// Mailing-list sign-up, sent through Netlify Forms (form name: "updates").
+import type { Lang } from '../data/events';
+import { t, formMsgs } from '../data/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang).updates;
+const hp = t(lang).form.honeypot;
+---
+
+<form
+  class="form"
+  name="updates"
+  method="post"
+  action={lang === 'ja' ? '/ja/thanks/' : '/thanks/'}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-simple-form
+  {...formMsgs(lang, s.ok)}
+>
+  <input type="hidden" name="form-name" value="updates" />
+  <input type="hidden" name="language" value={lang} />
+  <div class="hp" aria-hidden="true">
+    <label>{hp} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="form-row">
+    <div class="field">
+      <label for={`updates-name-${lang}`}>{s.name} <span class="hint">{s.nameHint}</span></label>
+      <input id={`updates-name-${lang}`} name="name" type="text" maxlength="100" autocomplete="name" />
+    </div>
+    <div class="field">
+      <label for={`updates-email-${lang}`}>{s.email}</label>
+      <input id={`updates-email-${lang}`} name="email" type="email" maxlength="254" autocomplete="email" required />
+    </div>
+  </div>
+
+  <fieldset class="field">
+    <legend>{s.interests}</legend>
+    <div class="choice-row">
+      <label class="choice"><input type="checkbox" name="interests" value="gigs" /> {s.gigs}</label>
+      <label class="choice"><input type="checkbox" name="interests" value="language exchange" /> {s.exchange}</label>
+    </div>
+  </fieldset>
+
+  <p class="small-print">{s.privacy} <a href="/privacy/">{s.privacyLink}</a></p>
+
+  <div class="form__actions">
+    <button class="btn" type="submit">{s.submit}</button>
+    <p class="form__status" role="status" aria-live="polite"></p>
+  </div>
+</form>
+

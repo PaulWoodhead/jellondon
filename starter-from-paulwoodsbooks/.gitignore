@@ -1,0 +1,15 @@
+dist/
+.astro/
+.wrangler/
+node_modules/
+npm-debug.log*
+.env
+.env.production
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local secrets for wrangler dev (never commit)
+.dev.vars
+.dev.vars.*

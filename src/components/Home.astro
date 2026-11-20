@@ -1,0 +1,193 @@
+---
+// The home page, shared by English (/) and Japanese (/ja/).
+import Base from '../layouts/Base.astro';
+import EventCard from './EventCard.astro';
+import UpdatesForm from './UpdatesForm.astro';
+import ContactForm from './ContactForm.astro';
+import type { Lang } from '../data/events';
+import { upcomingEvents, pastEvents, links } from '../data/events';
+import { t } from '../data/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const s = t(lang);
+const [line1, line2] = s.hero.title;
+// The last character of the headline is the red "full stop" dot, as on the old site.
+const line2Main = line2.slice(0, -1);
+const line2End = line2.slice(-1);
+---
+
+<Base lang={lang}>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap hero__inner">
+      <div>
+        <p class="pill-tag">{s.hero.eyebrow}</p>
+        <h1 class="display">
+          <span>{line1}</span>
+          <span>{line2Main}<span class="accent" style="display:inline">{line2End}</span></span>
+        </h1>
+        <p class="lede">{s.hero.lede}</p>
+        <div class="btn-row">
+          <a class="btn" href="#events">{s.hero.ctaEvents}</a>
+          <a class="btn btn--ghost" href="#updates">{s.hero.ctaUpdates}</a>
+        </div>
+      </div>
+      <div class="hero__art">
+        <div class="sun">
+          <img src="/img/logo-mark.png" alt="" width="192" height="192" />
+        </div>
+        <p class="hero__badge">{s.hero.badge}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scrolling band. The list is doubled so the loop is seamless; the copy is hidden from screen readers. -->
+  <div class="marquee">
+    <div class="marquee__track">
+      <ul class="marquee__list">{s.marquee.map((w) => <li>{w}</li>)}</ul>
+      <ul class="marquee__list" aria-hidden="true">{s.marquee.map((w) => <li>{w}</li>)}</ul>
+    </div>
+  </div>
+
+  <!-- Upcoming events -->
+  <section class="section" id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{s.upcoming.eyebrow}</p>
+          <h2 class="display">{s.upcoming.title}</h2>
+        </div>
+        <a class="arrow-link" href="#updates">{s.upcoming.byEmail} →</a>
+      </div>
+
+      {
+        upcomingEvents.length > 0 ? (
+          <ul class="event-grid on-light" style="margin-bottom: 1.5rem;">
+            {upcomingEvents.map((e) => (
+              <li>
+                <EventCard event={e} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="box">
+            <p>
+              {s.upcoming.none} <a href="#updates">{s.upcoming.noneLink}</a> {s.upcoming.noneAfter}
+            </p>
+          </div>
+        )
+      }
+
+      <article class="box meetup-card">
+        <span class="meetup-card__kanji" aria-hidden="true">{s.monthly.kanji}</span>
+        <span class="tag tag--red">{s.monthly.tag}</span>
+        <h3>{s.monthly.title}</h3>
+        <p class="meetup-card__sub">{s.monthly.sub}</p>
+        <p class="meetup-card__text">{s.monthly.text}</p>
+        <a class="btn" href="#updates">{s.monthly.cta}</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Open to all -->
+  <section class="section section--tint" id="join">
+    <div class="wrap">
+      <p class="eyebrow">{s.welcome.eyebrow}</p>
+      <h2 class="display" style="max-width: 22ch;">{s.welcome.title}</h2>
+      <p class="lede">{s.welcome.text}</p>
+
+      <ul class="feature-grid">
+        {
+          s.welcome.cards.map((c) => (
+            <li class="feature">
+              <span class="feature__icon" aria-hidden="true">{c.icon}</span>
+              <p class="feature__kicker">{c.kicker}</p>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul class="stats">
+        {
+          s.stats.map((st) => (
+            <li class="stat">
+              <span class="stat__value">{st.value}</span>
+              <span class="stat__label">{st.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- About Paul -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="about__photo">
+        <img src="/img/group.jpg" alt={s.about.alt} width="600" height="600" loading="lazy" decoding="async" />
+        <p class="about__badge">{s.about.badge}</p>
+      </div>
+      <div>
+        <p class="eyebrow">{s.about.eyebrow}</p>
+        <h2 class="display">{s.about.title}</h2>
+        {s.about.paras.map((p) => <p>{p}</p>)}
+        <p class="soon">{s.about.soon}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent nights -->
+  {
+    pastEvents.length > 0 && (
+      <section class="section section--dark on-dark" id="recent">
+        <div class="wrap">
+          <p class="eyebrow">● {s.recent.eyebrow}</p>
+          <h2 class="display">{s.recent.title}</h2>
+          <ul class="event-grid" style="margin-top: 2rem;">
+            {pastEvents.map((e) => (
+              <li>
+                <EventCard event={e} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Mailing list -->
+  <section class="section section--red" id="updates">
+    <div class="wrap join">
+      <div>
+        <h2 class="display display--ink">{s.updates.title}</h2>
+        <p class="lede">{s.updates.text}</p>
+        <p>
+          {s.updates.alsoOn}{' '}
+          <a href={links.instagram} rel="noopener">Instagram</a>{lang === 'ja' ? '、' : ', '}
+          <a href={links.facebook} rel="noopener">Facebook</a>{lang === 'ja' ? '、' : ` ${s.updates.and} `}
+          <a href={links.meetup} rel="noopener">Meetup</a>{lang === 'ja' ? 'でも情報を発信しています。' : '.'}
+        </p>
+      </div>
+      <div class="form-card">
+        <UpdatesForm lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="wrap" style="max-width: 760px;">
+      <p class="eyebrow">{s.contact.eyebrow}</p>
+      <h2 class="display">{s.contact.title}</h2>
+      <p class="lede">{s.contact.text}</p>
+      <div class="box" style="margin-top: 2rem;">
+        <ContactForm lang={lang} />
+      </div>
+    </div>
+  </section>
+</Base>
