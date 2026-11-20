@@ -326,6 +326,7 @@ p {
 /* Nothing in the top bar should ever wrap onto two lines. */
 .site-nav a,
 .lang-switch,
+.brand .btn,
 .site-header__actions .btn {
   white-space: nowrap;
 }
@@ -1360,6 +1361,7 @@ p {
 
 /* Top bar in Japanese: kanji need more height and air to read clearly. */
 .site-nav:lang(ja),
+.brand .btn:lang(ja),
 .site-header__actions .btn:lang(ja) {
   font-size: 1.12rem;
   letter-spacing: 0.06em;
@@ -1432,28 +1434,6 @@ p {
 .event-grid.on-light {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.5rem;
-}
-
-/* "Home" button at the top left, next to the JEL logo (replaces the site name). */
-.brand__home {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--font-display);
-  font-size: 1.05rem;
-  line-height: 1;
-  color: #fff;
-  background: var(--ink);
-  border: 3px solid var(--ink);
-  border-radius: 999px;
-  padding: 0.55rem 1.15rem;
-  box-shadow: 0 4px 0 #000;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-  white-space: nowrap;
-}
-
-.brand:hover .brand__home {
-  transform: translateY(2px);
-  box-shadow: 0 2px 0 #000;
 }
 
 /* Hero: the site name (h1) sits above the "Enjoy Japan in London" banner,
