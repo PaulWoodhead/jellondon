@@ -1469,3 +1469,41 @@ p {
 .hero .hero__intro .lede:first-child {
   color: var(--text);
 }
+
+/* Placeholder shown until an event has its own poster */
+.poster-fallback {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: var(--red);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.6rem;
+  border-radius: inherit;
+}
+
+.poster-fallback img {
+  width: 34% !important;
+  aspect-ratio: 1 !important;
+  border-radius: 50% !important;
+  border: 4px solid var(--ink) !important;
+  box-shadow: none !important;
+}
+
+.poster-fallback span {
+  font-family: var(--font-display);
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.event-detail__poster .poster-fallback {
+  border: 4px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 12px 12px 0 var(--ink);
+}
+
+/* Upcoming events get bigger cards than the "Recent nights" list. */
+.event-grid.on-light {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}

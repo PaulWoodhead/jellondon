@@ -1,0 +1,30 @@
+---
+// An event's poster, or a JEL placeholder when there isn't one yet.
+import type { EventItem, Lang } from '../data/events';
+import { t } from '../data/ui';
+
+interface Props {
+  event: EventItem;
+  lang: Lang;
+  lazy?: boolean;
+}
+const { event: e, lang, lazy = false } = Astro.props;
+---
+
+{
+  e.image ? (
+    <img
+      src={e.image}
+      alt={e.alt?.[lang] ?? e.title[lang]}
+      width="600"
+      height="450"
+      loading={lazy ? 'lazy' : undefined}
+      decoding="async"
+    />
+  ) : (
+    <div class="poster-fallback" role="img" aria-label={e.title[lang]}>
+      <img src="/img/logo-mark.png" alt="" width="192" height="192" />
+      <span>{t(lang).event.kind[e.kind]}</span>
+    </div>
+  )
+}

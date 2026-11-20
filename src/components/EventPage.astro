@@ -1,6 +1,7 @@
 ---
 // One event's page, shared by English (/events/…) and Japanese (/ja/events/…).
 import Base from '../layouts/Base.astro';
+import Poster from './Poster.astro';
 import type { EventItem, Lang } from '../data/events';
 import { isPast, mapsUrl } from '../data/events';
 import { t } from '../data/ui';
@@ -23,7 +24,7 @@ const feedbackHref = `${prefix}/feedback/?event=${e.slug}`;
 
       <div class="event-detail">
         <div class="event-detail__poster">
-          <img src={e.image} alt={e.alt[lang]} width="600" height="600" />
+          <Poster event={e} lang={lang} />
         </div>
 
         <div>
@@ -95,8 +96,13 @@ const feedbackHref = `${prefix}/feedback/?event=${e.slug}`;
             ) : (
               <div class="box">
                 <h2 style="font-size: 1.4rem;">{s.event.rsvpTitle}</h2>
-                <p>{s.event.rsvpText}</p>
-                <a class="btn" href={e.meetupUrl} rel="noopener">{s.event.rsvpCta}</a>
+                <p>{e.ticketUrl ? s.event.ticketsText : s.event.rsvpText}</p>
+                <div class="btn-row">
+                  {e.ticketUrl && (
+                    <a class="btn" href={e.ticketUrl} rel="noopener">{s.event.ticketsCta}</a>
+                  )}
+                  <a class={e.ticketUrl ? 'btn btn--ghost' : 'btn'} href={e.meetupUrl} rel="noopener">{s.event.rsvpCta}</a>
+                </div>
               </div>
             )
           }

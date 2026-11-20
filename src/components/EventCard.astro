@@ -1,5 +1,6 @@
 ---
 import type { EventItem, Lang } from '../data/events';
+import Poster from './Poster.astro';
 
 interface Props {
   event: EventItem;
@@ -10,7 +11,7 @@ const href = `${lang === 'ja' ? '/ja' : ''}/events/${e.slug}/`;
 ---
 
 <a class="event-card" href={href}>
-  <img src={e.image} alt={e.alt[lang]} loading="lazy" decoding="async" width="400" height="300" />
+  <Poster event={e} lang={lang} lazy />
   <span class="event-card__body">
     <span class="event-card__date">{e.dateLabel[lang]}</span>
     <span class="event-card__title">{e.title[lang]}</span>

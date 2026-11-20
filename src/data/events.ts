@@ -10,8 +10,8 @@ export interface EventItem {
   slug: string;
   date: string; // YYYY-MM-DD
   kind: 'music' | 'meetup';
-  image: string;
-  alt: T;
+  image?: string; // poster in public/img/. Leave out until there is one: a JEL placeholder is shown.
+  alt?: T;
   title: T;
   dateLabel: T; // short date, e.g. for cards
   time: T; // full date + time, for the event page
@@ -20,11 +20,48 @@ export interface EventItem {
   address: string;
   mapsQuery: string;
   meetupUrl: string;
+  ticketUrl?: string; // e.g. Eventbrite, for ticketed nights
   description: T;
   lineup?: string[];
 }
 
 export const events: EventItem[] = [
+  {
+    slug: 'monthly-meetup-2027-01-12',
+    date: '2027-01-12',
+    kind: 'meetup',
+    title: { en: 'Monthly Japanese Meetup 日英ミートアップパーティー', ja: '日英ミートアップパーティー(毎月開催)' },
+    dateLabel: { en: 'Tue, 12 Jan 2027', ja: '2027年1月12日(火)' },
+    time: { en: 'Tue, 12 Jan 2027 · 7pm – 11:30pm', ja: '2027年1月12日(火) · 19:00〜23:30' },
+    venue: 'Penderel’s Oak',
+    venueArea: 'Holborn',
+    address: 'Basement, 283–288 High Holborn, WC1V 7HP (Holborn or Chancery Lane stations)',
+    mapsQuery: "Penderel's Oak, 283-288 High Holborn, London WC1V 7HP",
+    meetupUrl: 'https://www.meetup.com/japanese-34/events/317482390/',
+    description: {
+      en: 'Our first monthly meetup of 2027, and the first at our new home: the basement of Penderel’s Oak in Holborn. Japanese/English language exchange and networking for anyone with a genuine interest in Japan, with plenty of room to chat. No booking needed, so come along any time during the evening. Entry is a voluntary £1 towards running costs.',
+      ja: '2027年最初の月例ミートアップで、新会場ホルボーンの Penderel’s Oak(地下)での初開催です。日本に興味のある方のための日本語・英語の言語交換と交流会で、ゆっくり話せるスペースもたっぷりあります。予約不要、途中参加も大歓迎です。参加費は運営費として任意の£1です。',
+    },
+  },
+  {
+    slug: 'christmas-party-2026-12-08',
+    date: '2026-12-08',
+    kind: 'music',
+    title: { en: 'Christmas Party 2026', ja: 'クリスマスパーティー2026' },
+    dateLabel: { en: 'Tue, 8 Dec 2026', ja: '2026年12月8日(火)' },
+    time: { en: 'Tue, 8 Dec 2026 · Doors 7:30pm', ja: '2026年12月8日(火) · 19:30開場' },
+    venue: 'The Hope and Anchor',
+    venueArea: 'Islington',
+    address: '207 Upper St, Islington, N1 1RL (Highbury & Islington station)',
+    mapsQuery: 'The Hope and Anchor, 207 Upper St, Islington, N1 1RL, London',
+    meetupUrl: 'https://www.meetup.com/japanese-34/events/317441884/',
+    ticketUrl: 'https://www.eventbrite.co.uk/e/gig-connection-christmas-party-2026-tickets-2003377950379',
+    description: {
+      en: 'Our Christmas party and last night of the year, with Gig Connection: a thank-you to everyone who came along in 2026. Live music from Eldergarden (a UK Ellegarden tribute) and Squirrel’s Law, with more to be announced. 18+. Tickets £8 early bird / £10, and early-bird tickets are likely to sell out.',
+      ja: 'Gig Connectionと共催する、今年最後のイベントとなるクリスマスパーティー。2026年に参加してくださった皆さまへの感謝を込めて開催します。Eldergarden(UKのELLEGARDENトリビュートバンド)とSquirrel’s Lawによるライブ、ほかの出演者も近日発表。18歳以上。チケットは早割£8/通常£10で、早割は売り切れが予想されます。',
+    },
+    lineup: ['Eldergarden', 'Squirrel’s Law'],
+  },
   {
     slug: 'music-night-2026-11-03',
     date: '2026-11-03',

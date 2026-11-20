@@ -3,7 +3,7 @@
 // Wording is a first draft, to be adapted later.
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../data/events';
-import { sortedEvents } from '../data/events';
+import { pastEvents } from '../data/events';
 import { formMsgs, t } from '../data/ui';
 
 interface Props {
@@ -133,7 +133,7 @@ const text = {
           <label for="event">{text.event}</label>
           <select id="event" name="event" required>
             <option value="" disabled selected>{text.choose}</option>
-            {sortedEvents.map((e) => <option value={e.slug}>{e.dateLabel[lang]} · {e.title[lang]}</option>)}
+            {pastEvents.map((e) => <option value={e.slug}>{e.dateLabel[lang]} · {e.title[lang]}</option>)}
             <option value="other">{text.other}</option>
           </select>
           <div class="field" id="event-other-wrap" hidden>

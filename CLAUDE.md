@@ -3,7 +3,7 @@
 Owner: Paul Woods, organiser of Japanese Events London and the London Japanese Language Meetup Group. Paul isn't a developer: explain in plain language, give exact dashboard click paths, and confirm before anything that goes live (pushing deploys).
 
 ## What the site is
-An events and Japanese–English language exchange site: live Japanese music nights (City Pop, J-Rock, Enka, shamisen, visual-kei) and monthly meetups (Nordic Bar, 25 Newman St, W1T 1PN). Bilingual: English at `/` and Japanese at `/ja`, plus a page for each event.
+An events and Japanese–English language exchange site: live Japanese music nights (City Pop, J-Rock, Enka, shamisen, visual-kei) and monthly meetups (second Tuesday, 7pm; from Jan 2027 in the basement of Penderel’s Oak, 283–288 High Holborn, WC1V 7HP; previously Nordic Bar). Bilingual: English at `/` and Japanese at `/ja`, plus a page for each event.
 
 - Current live version: https://japanese-events-london.netlify.app/ (Netlify). A built React/Vite app. **The source code isn't on GitHub**, only the built output is online.
 - A custom domain will be attached later (name and registrar to confirm).

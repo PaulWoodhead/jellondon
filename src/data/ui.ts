@@ -18,8 +18,9 @@ export const ui = {
       title: ['Gigs, culture', '& make new friends.'],
       // Introduction under the headline (first draft, 2026-11-20).
       intro: [
-        'A friendly London community for anyone with a genuine interest in Japan, and for Japanese people in the UK who want to practise English and discover more about Britain and Europe. Come along to practise Japanese or English, swap travel stories, and talk music, manga, anime, history and everything in between.',
+        'ようこそ, welcome! We’re a friendly London community for anyone with a genuine interest in Japan, and for Japanese people in the UK who want to practise English and discover more about Britain and Europe. Come along to practise Japanese or English, swap travel stories, and talk music, manga, anime, history and everything in between.',
         'We also put on live music nights, with bands over from Japan and Japanese musicians living here, and lend a hand with theatre, dance and other cultural events.',
+        'Everyone aged 18 and over is welcome, and there’s always a good mix of ages. Plenty of people come on their own, so just come and say こんにちは!',
       ],
       ctaEvents: 'See upcoming events',
       ctaUpdates: 'Get event updates',
@@ -38,8 +39,8 @@ export const ui = {
       tag: 'Meetup',
       kanji: '毎月',
       title: 'Monthly Japanese–English Meetup',
-      sub: '日英ミートアップパーティー · Nordic Bar, 25 Newman St, W1T 1PN',
-      text: 'Every month we meet near Oxford Street for language exchange, networking and good conversation. We advertise on Japanese sites too, so it’s a great mix of people, and there’s a lively music crowd. Just turn up, or join the mailing list for each new date.',
+      sub: '日英ミートアップパーティー · Penderel’s Oak (basement), 283–288 High Holborn, WC1V 7HP',
+      text: 'On the second Tuesday of every month we meet in the basement of Penderel’s Oak in Holborn for language exchange, networking and good conversation. We advertise on Japanese sites too, so it’s a great mix of people, and there’s a lively music crowd. No booking needed: drop in any time from 7pm, or join the mailing list for each new date.',
       cta: 'Get the next date by email',
     },
     welcome: {
@@ -123,6 +124,8 @@ export const ui = {
       rsvpTitle: 'Coming along?',
       rsvpText: 'RSVP on Meetup so we know how many to expect.',
       rsvpCta: 'RSVP on Meetup',
+      ticketsText: 'Get your ticket in advance: it’s cheaper, and nights can sell out.',
+      ticketsCta: 'Get tickets',
     },
     footer: {
       tagline: 'Japanese gigs, culture & language exchange in London · Open to all',
@@ -144,8 +147,9 @@ export const ui = {
       eyebrow: 'Enjoy Japan in London · ロンドンで日本を楽しもう',
       title: ['ライブ、文化、', 'そして新しい仲間。'],
       intro: [
-        '日本に興味のある方と、イギリスで暮らす日本人のための、ロンドンのフレンドリーなコミュニティです。日本語や英語の練習、旅の思い出話、音楽・マンガ・アニメ・歴史の話まで、気軽に楽しめます。英語を練習したい方、イギリスやヨーロッパをもっと知りたい方も大歓迎です。',
+        'Welcome! 日本に興味のある方と、イギリスで暮らす日本人のための、ロンドンのフレンドリーなコミュニティです。日本語や英語の練習、旅の思い出話、音楽・マンガ・アニメ・歴史の話まで、気軽に楽しめます。英語を練習したい方、イギリスやヨーロッパをもっと知りたい方も大歓迎です。',
         'また、日本から来るバンドやイギリス在住の日本人ミュージシャンによるライブを企画・告知しているほか、演劇やダンスなどの文化イベントにも協力しています。',
+        '18歳以上ならどなたでも参加でき、毎回さまざまな年代の方が集まります。お一人での参加も多いので、気軽に「Hello!」と声をかけてください。',
       ],
       ctaEvents: 'イベント一覧を見る',
       ctaUpdates: 'イベント情報を受け取る',
@@ -164,8 +168,8 @@ export const ui = {
       tag: 'ミートアップ',
       kanji: '毎月',
       title: '日英ミートアップパーティー(毎月開催)',
-      sub: 'Monthly Japanese–English Meetup · Nordic Bar(25 Newman St, W1T 1PN)',
-      text: 'オックスフォード・ストリート近くで毎月開催している、言語交換と交流のためのミートアップです。日本のサイトでも告知しているので、日本人と英語話者がバランスよく集まり、音楽好きの方もたくさん参加しています。予約なしでもお気軽にどうぞ。新しい日程はメーリングリストでもお知らせします。',
+      sub: 'Monthly Japanese–English Meetup · Penderel’s Oak(地下)、283–288 High Holborn, WC1V 7HP',
+      text: '毎月第2火曜日の19時から、ホルボーンのパブ Penderel’s Oak の地下で、言語交換と交流のためのミートアップを開催しています。日本のサイトでも告知しているので、日本人と英語話者がバランスよく集まり、音楽好きの方もたくさん参加しています。予約不要、途中参加も大歓迎です。新しい日程はメーリングリストでもお知らせします。',
       cta: 'メールで次回の日程を受け取る',
     },
     welcome: {
@@ -249,6 +253,8 @@ export const ui = {
       rsvpTitle: '参加しますか?',
       rsvpText: '人数把握のため、Meetupで出欠登録をお願いします。',
       rsvpCta: 'Meetupで出欠登録',
+      ticketsText: '前売りチケットがお得です。売り切れることもあるので、お早めにどうぞ。',
+      ticketsCta: 'チケットを購入',
     },
     footer: {
       tagline: 'ロンドンで日本のライブ、文化、言語交換を · どなたでも歓迎',
