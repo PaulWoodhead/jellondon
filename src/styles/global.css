@@ -63,7 +63,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 140px;
 }
 
 body {
@@ -284,7 +284,7 @@ p {
 
 .brand__name {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.4rem;
   line-height: 1;
   white-space: nowrap;
 }
@@ -303,7 +303,7 @@ p {
   gap: 1.4rem;
   margin-left: auto;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1.1rem;
 }
 
 .site-nav a {
@@ -328,7 +328,7 @@ p {
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 1rem;
   color: var(--ink);
   text-decoration: none;
   border: 3px solid var(--ink);
@@ -350,12 +350,41 @@ p {
   flex: 0 0 auto;
 }
 
-@media (max-width: 1020px) {
-  .site-nav {
-    display: none;
+/* Nothing in the top bar should ever wrap onto two lines. */
+.site-nav a,
+.lang-switch,
+.site-header__actions .btn {
+  white-space: nowrap;
+}
+
+/* When there isn't room for one row, the menu moves to its own row under
+   the logo (and scrolls sideways on small phones). */
+@media (max-width: 1359px) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: 0.6rem;
   }
   .site-header__actions {
     margin-left: auto;
+  }
+  .site-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 1.75rem;
+    padding-block: 0.55rem 0.7rem;
+    border-top: 2px solid var(--cream-line);
+    margin-top: 0.6rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .site-nav {
+    gap: 1.25rem;
+    font-size: 1rem;
   }
 }
 
@@ -407,7 +436,7 @@ p {
 }
 
 .btn--small {
-  font-size: 0.9rem;
+  font-size: 1.02rem;
   padding: 0.55rem 1.1rem;
   box-shadow: 0 3px 0 var(--red-deep);
 }
@@ -1396,4 +1425,31 @@ p {
 /* Japanese headlines: kanji are wide, so keep lines from breaking mid-word. */
 .hero h1:lang(ja) {
   font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+/* Hero headline: a little smaller than other page titles. */
+.hero h1 {
+  font-size: clamp(2.1rem, 5.2vw, 3.8rem);
+}
+
+/* Top bar in Japanese: kanji need more height and air to read clearly. */
+.site-nav:lang(ja),
+.site-header__actions .btn:lang(ja) {
+  font-size: 1.12rem;
+  letter-spacing: 0.06em;
+}
+
+.site-nav:lang(ja) {
+  gap: 1.25rem;
+}
+
+.hero__badge {
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .hero__badge {
+    font-size: 0.78rem;
+    left: -1.5rem;
+  }
 }

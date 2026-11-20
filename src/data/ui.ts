@@ -15,7 +15,7 @@ export const ui = {
     joinUs: 'Join us',
     hero: {
       eyebrow: 'ロンドンで日本を楽しもう · Enjoy Japan in London',
-      title: ['Gigs, culture', '& new friends.'],
+      title: ['Gigs, culture', '& make new friends.'],
       lede: 'Live Japanese music nights and friendly Japanese–English language exchange meetups across London. Fluent, learning, or just curious: everyone is welcome.',
       ctaEvents: 'See upcoming events',
       ctaUpdates: 'Get event updates',
