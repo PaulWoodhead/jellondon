@@ -67,6 +67,7 @@ const feedbackPath = lang === 'ja' ? '/ja/feedback/' : '/feedback/';
           <a href={homeHash('events')}>{s.nav.events}</a>
           <a href={homeHash('join')}>{s.nav.join}</a>
           <a href={homeHash('about')}>{s.nav.about}</a>
+          <a href={homeHash('links')}>{s.nav.links}</a>
           <a href={feedbackPath} aria-current={path.startsWith(feedbackPath) ? 'page' : undefined}>{s.nav.feedback}</a>
           <a href={homeHash('contact')}>{s.nav.contact}</a>
         </nav>
@@ -75,7 +76,7 @@ const feedbackPath = lang === 'ja' ? '/ja/feedback/' : '/feedback/';
           <a class="lang-switch" href={altPath} hreflang={lang === 'en' ? 'ja' : 'en'} lang={lang === 'en' ? 'ja' : 'en'}>
             <span class="dot" aria-hidden="true"></span>{s.otherLangLabel}
           </a>
-          <a class="btn btn--small" href={homeHash('updates')}>{s.joinUs}</a>
+          <a class="btn btn--small" href={links.meetup} target="_blank" rel="noopener">{s.joinUs}</a>
         </div>
       </div>
     </header>

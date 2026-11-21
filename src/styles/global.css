@@ -639,6 +639,61 @@ p {
   max-width: 62ch;
 }
 
+/* Monthly meetup dates: little calendar pages */
+.meetup-dates__title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.8rem;
+}
+
+.meetup-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.date-tile time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 7.5rem;
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 5px 0 var(--ink);
+  overflow: hidden;
+  text-align: center;
+}
+
+.date-tile__month {
+  align-self: stretch;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0;
+  border-bottom: 3px solid var(--ink);
+}
+
+.date-tile__day {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  line-height: 1.1;
+  padding-top: 0.35rem;
+}
+
+.date-tile__when {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  padding: 0 0.4rem 0.6rem;
+}
+
 .tag {
   display: inline-block;
   font-family: var(--font-display);
@@ -710,8 +765,40 @@ p {
   font-size: 0.97rem;
 }
 
+/* Links section: buttons sit at the bottom of each card */
+#links .feature-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.link-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.link-card > p:not(.feature__kicker) {
+  margin: 0 0 1.2rem;
+  font-size: 0.97rem;
+}
+
+.link-card__buttons {
+  margin-top: auto;
+}
+
+.link-card__logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.link-card__logo--round {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+}
+
 @media (max-width: 820px) {
-  .feature-grid {
+  .feature-grid,
+  #links .feature-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -786,15 +873,6 @@ p {
   border-radius: 999px;
   transform: rotate(-6deg);
   border: 3px solid #fff;
-}
-
-.soon {
-  border: 3px dashed var(--red);
-  border-radius: var(--radius);
-  padding: 1rem 1.25rem;
-  font-style: italic;
-  color: var(--text-soft);
-  background: #fff;
 }
 
 @media (max-width: 820px) {

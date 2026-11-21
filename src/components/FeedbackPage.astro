@@ -19,7 +19,7 @@ type Question = {
   label: { en: string; ja: string };
   hint?: { en: string; ja: string };
   options: Opt[];
-  more: { name: string; en: string; ja: string };
+  more: { name: string; en: string; ja: string; noHint?: boolean };
 };
 
 const questions: Question[] = [
@@ -32,7 +32,7 @@ const questions: Question[] = [
       { value: 'Modern bar', en: 'Modern bar', ja: 'モダンなバー' },
       { value: 'Other', en: 'Other (please write below)', ja: 'その他(下にご記入ください)' },
     ],
-    more: { name: 'venueOther', en: 'Other type of venue, or any thoughts', ja: 'その他の会場タイプ・ご意見' },
+    more: { name: 'venueOther', en: 'Other type of venue, or any thoughts', ja: 'その他の会場タイプ・ご意見', noHint: true },
   },
   {
     name: 'location',
@@ -171,7 +171,7 @@ const text = {
               </div>
               <div class="field">
                 <label for={q.more.name}>
-                  {q.more[lang]} <span class="hint">{text.optional}</span>
+                  {q.more[lang]} {!q.more.noHint && <span class="hint">{text.optional}</span>}
                 </label>
                 <textarea id={q.more.name} name={q.more.name} rows="3" maxlength={TEXT_MAX} />
               </div>

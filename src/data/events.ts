@@ -16,7 +16,7 @@ export interface EventItem {
   dateLabel: T; // short date, e.g. for cards
   time: T; // full date + time, for the event page
   venue: string; // short venue name for cards
-  venueArea: string; // e.g. "King's Cross"
+  venueArea: string; // e.g. "King’s Cross"
   address: string;
   mapsQuery: string;
   meetupUrl: string;
@@ -47,6 +47,11 @@ export const events: EventItem[] = [
     slug: 'christmas-party-2026-12-08',
     date: '2026-12-08',
     kind: 'music',
+    image: '/img/christmas-party-2026.jpg',
+    alt: {
+      en: 'Poster for the Christmas Party, Tuesday 8 December 2026 at the Hope & Anchor: live music from Eldergarden, Squirrel’s Law, Jero +ー and Scramble Gut',
+      ja: '2026年12月8日(火)Hope & Anchorでのクリスマスパーティーのポスター:Eldergarden、Squirrel’s Law、Jero +ー、Scramble Gutが出演',
+    },
     title: { en: 'Christmas Party 2026', ja: 'クリスマスパーティー2026' },
     dateLabel: { en: 'Tue, 8 Dec 2026', ja: '2026年12月8日(火)' },
     time: { en: 'Tue, 8 Dec 2026 · Doors 7:30pm', ja: '2026年12月8日(火) · 19:30開場' },
@@ -57,10 +62,10 @@ export const events: EventItem[] = [
     meetupUrl: 'https://www.meetup.com/japanese-34/events/317441884/',
     ticketUrl: 'https://www.eventbrite.co.uk/e/gig-connection-christmas-party-2026-tickets-2003377950379',
     description: {
-      en: 'Our Christmas party and last night of the year, with Gig Connection: a thank-you to everyone who came along in 2026. Live music from Eldergarden (a UK Ellegarden tribute) and Squirrel’s Law, with more to be announced. 18+. Tickets £8 early bird / £10, and early-bird tickets are likely to sell out.',
-      ja: 'Gig Connectionと共催する、今年最後のイベントとなるクリスマスパーティー。2026年に参加してくださった皆さまへの感謝を込めて開催します。Eldergarden(UKのELLEGARDENトリビュートバンド)とSquirrel’s Lawによるライブ、ほかの出演者も近日発表。18歳以上。チケットは早割£8/通常£10で、早割は売り切れが予想されます。',
+      en: 'Our Christmas party and last night of the year, with Gig Connection: a thank-you to everyone who came along in 2026. Live music from Eldergarden (a UK Ellegarden tribute), Squirrel’s Law, Jero +ー and Scramble Gut. 18+. Tickets £8 early bird / £10, and early-bird tickets are likely to sell out.',
+      ja: 'Gig Connectionと共催する、今年最後のイベントとなるクリスマスパーティー。2026年に参加してくださった皆さまへの感謝を込めて開催します。Eldergarden(UKのELLEGARDENトリビュートバンド)、Squirrel’s Law、Jero +ー、Scramble Gutによるライブ。18歳以上。チケットは早割£8/通常£10で、早割は売り切れが予想されます。',
     },
-    lineup: ['Eldergarden', 'Squirrel’s Law'],
+    lineup: ['Eldergarden', 'Squirrel’s Law', 'Jero +ー', 'Scramble Gut'],
   },
   {
     slug: 'music-night-2026-11-03',
@@ -75,15 +80,15 @@ export const events: EventItem[] = [
     dateLabel: { en: 'Tue, 3 Nov 2026', ja: '2026年11月3日(火)' },
     time: { en: 'Tue, 3 Nov 2026 · 7:30pm – 11pm', ja: '2026年11月3日(火) · 19:30〜23:00' },
     venue: 'The Water Rats',
-    venueArea: "King's Cross",
-    address: "328 Gray's Inn Rd, King's Cross, WC1X 8BZ",
+    venueArea: "King’s Cross",
+    address: "328 Gray’s Inn Rd, King’s Cross, WC1X 8BZ",
     mapsQuery: "The Water Rats, 328 Gray's Inn Rd, King's Cross, WC1X 8BZ, London",
     meetupUrl: 'https://www.meetup.com/japanese-34/events/317132210/',
     description: {
       en: 'Our next live music night with Gig Connection. From City Pop to rock, Showa classics and beyond: London-based Japanese singers and artists play originals alongside covers of popular Japanese tracks. 18+. Advance tickets are cheaper.',
       ja: 'Gig Connectionと共催する次回のライブミュージックナイト。シティポップからロック、昭和歌謡まで、ロンドンを拠点に活動する日本人シンガーやアーティストが、オリジナル曲や人気の日本の楽曲のカバーを披露します。18歳以上。前売りチケットがお得です。',
     },
-    lineup: ['Sakie Shitara', 'Nico Ueshima', 'Derron Derron', "Squirrel's Law"],
+    lineup: ['Sakie Shitara', 'Nico Ueshima', 'Derron Derron', 'Squirrel’s Law'],
   },
   {
     slug: 'monthly-meetup-2026-10-13',
@@ -136,13 +141,13 @@ export const events: EventItem[] = [
     dateLabel: { en: 'Mon, 21 Sept 2026', ja: '2026年9月21日(月)' },
     time: { en: 'Mon, 21 Sept 2026 · 7:15pm', ja: '2026年9月21日(月) · 19:15〜' },
     venue: 'The Water Rats',
-    venueArea: "King's Cross",
-    address: "King's Cross",
+    venueArea: "King’s Cross",
+    address: "King’s Cross",
     mapsQuery: "The Water Rats, King's Cross, London",
     meetupUrl: 'https://www.meetup.com/japanese-34/events/316526317/',
     description: {
-      en: "Derron Derron, Squirrel's Law and Scramble Gut.",
-      ja: "出演:Derron Derron、Squirrel's Law、Scramble Gut。",
+      en: "Derron Derron, Squirrel’s Law and Scramble Gut.",
+      ja: "出演:Derron Derron、Squirrel’s Law、Scramble Gut。",
     },
   },
   {
@@ -170,6 +175,10 @@ export const events: EventItem[] = [
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
 
 export const isPast = (e: EventItem) => e.date < today;
+
+// Monthly meetup dates (second Tuesday, 7pm) shown as tiles on the home page.
+// Add new dates here; past ones drop off automatically at the next rebuild.
+export const meetupDates = ['2027-01-12', '2027-02-09', '2027-03-09'].filter((d) => d >= today);
 
 /** Newest first */
 export const sortedEvents = [...events].sort((a, b) => b.date.localeCompare(a.date));

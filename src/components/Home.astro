@@ -5,7 +5,7 @@ import EventCard from './EventCard.astro';
 import UpdatesForm from './UpdatesForm.astro';
 import ContactForm from './ContactForm.astro';
 import type { Lang } from '../data/events';
-import { upcomingEvents, pastEvents, links } from '../data/events';
+import { upcomingEvents, pastEvents, links, meetupDates } from '../data/events';
 import { t } from '../data/ui';
 
 interface Props {
@@ -17,6 +17,17 @@ const [line1, line2] = s.hero.title;
 // The last character of the headline is the red "full stop" dot, as on the old site.
 const line2Main = line2.slice(0, -1);
 const line2End = line2.slice(-1);
+// Calendar tiles for the monthly meetup dates
+const locale = lang === 'ja' ? 'ja-JP' : 'en-GB';
+const fmt = (d: string, o: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat(locale, { ...o, timeZone: 'UTC' }).format(new Date(`${d}T12:00:00Z`));
+const dateTiles = meetupDates.map((d) => ({
+  iso: d,
+  month: fmt(d, { month: 'short' }),
+  day: d.slice(8).replace(/^0/, ''),
+  weekday: fmt(d, { weekday: 'short' }),
+  full: fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }),
+}));
 ---
 
 <Base lang={lang}>
@@ -90,7 +101,24 @@ const line2End = line2.slice(-1);
         <h3>{s.monthly.title}</h3>
         <p class="meetup-card__sub">{s.monthly.sub}</p>
         <p class="meetup-card__text">{s.monthly.text}</p>
-        <a class="btn" href="#updates">{s.monthly.cta}</a>
+        {
+          dateTiles.length > 0 && (
+            <>
+              <h4 class="meetup-dates__title">{s.monthly.datesTitle}</h4>
+              <ul class="meetup-dates">
+                {dateTiles.map((d) => (
+                  <li class="date-tile">
+                    <time datetime={`${d.iso}T19:00`} aria-label={`${d.full}, ${s.monthly.dateTime}`}>
+                      <span class="date-tile__month" aria-hidden="true">{d.month}</span>
+                      <span class="date-tile__day" aria-hidden="true">{d.day}</span>
+                      <span class="date-tile__when" aria-hidden="true">{d.weekday} · {s.monthly.dateTime}</span>
+                    </time>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
       </article>
     </div>
   </section>
@@ -139,8 +167,36 @@ const line2End = line2.slice(-1);
         <p class="eyebrow">{s.about.eyebrow}</p>
         <h2 class="display">{s.about.title}</h2>
         {s.about.paras.map((p) => <p>{p}</p>)}
-        <p class="soon">{s.about.soon}</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section class="section section--tint" id="links">
+    <div class="wrap">
+      <p class="eyebrow">{s.links.eyebrow}</p>
+      <h2 class="display">{s.links.title}</h2>
+      <ul class="feature-grid">
+        {
+          s.links.items.map((l) => (
+            <li class="feature link-card">
+              {l.logo ? (
+                <img class:list={['link-card__logo', { 'link-card__logo--round': l.logoRound }]} src={l.logo} alt="" width="200" height="200" loading="lazy" decoding="async" />
+              ) : (
+                <span class="feature__icon" aria-hidden="true">{l.icon}</span>
+              )}
+              <p class="feature__kicker">{l.kicker}</p>
+              <h3>{l.title}</h3>
+              <p>{l.text}</p>
+              <div class="btn-row link-card__buttons">
+                {l.buttons.map((b) => (
+                  <a class="btn btn--small btn--ghost" href={b.url} target="_blank" rel="noopener">{b.label}</a>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
