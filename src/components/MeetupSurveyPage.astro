@@ -1,0 +1,204 @@
+---
+// Anonymous meetup survey (venue, location, interests), sent through Netlify Forms (form name: "meetup-survey").
+// Option values are always in English, so EN and JA answers can be compared side by side in Netlify.
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../data/events';
+import { formMsgs, t } from '../data/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const hp = t(lang).form.honeypot;
+const TEXT_MAX = 2000;
+
+type Opt = { value: string; en: string; ja: string };
+type Question = {
+  name: string;
+  type: 'radio' | 'checkbox';
+  label: { en: string; ja: string };
+  hint?: { en: string; ja: string };
+  options: Opt[];
+  more: { name: string; en: string; ja: string };
+};
+
+const questions: Question[] = [
+  {
+    name: 'venueType',
+    type: 'radio',
+    label: { en: 'Type of venue', ja: '会場のタイプ' },
+    options: [
+      { value: 'Traditional English pub', en: 'Traditional English pub', ja: '伝統的なイギリスのパブ' },
+      { value: 'Modern bar', en: 'Modern bar', ja: 'モダンなバー' },
+      { value: 'Other', en: 'Other (please write below)', ja: 'その他(下にご記入ください)' },
+    ],
+    more: { name: 'venueOther', en: 'Other type of venue, or any thoughts', ja: 'その他の会場タイプ・ご意見' },
+  },
+  {
+    name: 'location',
+    type: 'radio',
+    label: { en: 'Location', ja: '場所' },
+    options: [
+      {
+        value: 'Very central',
+        en: 'Needs to be very central (Tottenham Court Road, Oxford Circus, Piccadilly Circus)',
+        ja: '中心部がいい(トッテナム・コート・ロード、オックスフォード・サーカス、ピカデリー・サーカス)',
+      },
+      { value: 'A little further out is fine', en: 'A little further out is fine', ja: '少し離れていても大丈夫' },
+      { value: 'Willing to travel further', en: 'I am willing to travel a bit further', ja: 'もう少し遠くても行きます' },
+    ],
+    more: { name: 'locationThoughts', en: 'Any thoughts on location', ja: '場所についてのご意見' },
+  },
+  {
+    name: 'interests',
+    type: 'checkbox',
+    label: { en: 'What is your main interest?', ja: '主な目的は何ですか?' },
+    hint: { en: 'Choose as many as you like', ja: '複数選択できます' },
+    options: [
+      { value: 'Practising Japanese/English', en: 'Practising Japanese/English', ja: '英語/日本語の練習' },
+      { value: 'Meeting people and making friends', en: 'Meeting people and making friends', ja: '人と出会い、友達をつくる' },
+      { value: 'Learning more about Japan', en: 'Learning more about Japan', ja: '日本についてもっと知る' },
+      { value: 'Travel', en: 'Talking about travel', ja: '旅行の話' },
+      {
+        value: 'Modern Japanese culture',
+        en: 'Talking about modern Japanese culture (manga, anime, gaming)',
+        ja: '現代の日本文化の話(マンガ、アニメ、ゲーム)',
+      },
+      { value: 'Traditional Japanese culture', en: 'Talking about traditional Japanese culture', ja: '伝統的な日本文化の話' },
+      { value: 'Music', en: 'Talking about music', ja: '音楽の話' },
+      { value: 'Other', en: 'Other (please write below)', ja: 'その他(下にご記入ください)' },
+    ],
+    more: { name: 'interestsOther', en: 'Tell us more, if you like', ja: 'よろしければ詳しくお聞かせください' },
+  },
+  {
+    name: 'matters',
+    type: 'checkbox',
+    label: { en: 'What matters to you?', ja: '大切なことは何ですか?' },
+    hint: { en: 'Choose as many as you like', ja: '複数選択できます' },
+    options: [
+      { value: 'Drinks prices', en: 'Drinks prices', ja: '飲み物の値段' },
+      { value: 'Space', en: 'Space', ja: '広さ' },
+      { value: 'Sitting down to chat', en: 'Being able to sit down to chat', ja: '座って話せること' },
+      { value: 'Moving around and mingling', en: 'Being able to move around and mingle', ja: '歩き回っていろいろな人と話せること' },
+    ],
+    more: { name: 'mattersThoughts', en: 'Any other thoughts', ja: 'その他のご意見' },
+  },
+];
+
+const text = {
+  en: {
+    title: 'Meetup survey',
+    description: 'An anonymous survey about our monthly Japanese–English language exchange meetup: venue, location and what you enjoy.',
+    eyebrow: 'アンケート · Meetup survey',
+    h1: 'Help us shape the meetup',
+    lede: [
+      'We’d love to hear your thoughts on the meetup. This form is anonymous: it’s purely to understand what people like and what works for them.',
+      'With rising prices and fewer venue options in central London, we can’t promise changes, but we will read every response and we’re keen to hear what you think!',
+    ],
+    optional: 'Optional',
+    area: 'Which area do you live in?',
+    areaHint: 'Optional, but it helps us a lot! For example, Camden or Croydon.',
+    noticeTitle: 'About this survey',
+    notice: [
+      'This survey is anonymous: we don’t ask for your name or email. Please don’t include personal details in your answers.',
+      'Your answers go to Paul Woods, the organiser of Japanese Events London, and are used only to plan the meetup. They are kept in the form inbox of our website host, Netlify, until they have been reviewed, then deleted, within 12 months at the latest.',
+    ],
+    noticeMore: 'Full details are in our',
+    privacyLink: 'privacy notice',
+    submit: 'Send my answers',
+    ok: 'Thank you! Your answers have been sent.',
+  },
+  ja: {
+    title: 'ミートアップ・アンケート',
+    description: '毎月の日英ランゲージ・エクスチェンジ・ミートアップについての匿名アンケートです。会場、場所、楽しみにしていることをお聞かせください。',
+    eyebrow: 'Meetup survey · アンケート',
+    h1: 'ミートアップについてご意見をください',
+    lede: [
+      'ミートアップについて、皆さんのご意見をお聞かせください。このアンケートは匿名で、皆さんが何を楽しみ、何が参加しやすいかを知るためだけのものです。',
+      'ロンドン中心部では物価の上昇や会場の選択肢の減少もあり、必ず変更できるとはお約束できませんが、いただいた回答はすべて確認します。ぜひご意見をお聞かせください!',
+    ],
+    optional: '任意',
+    area: 'お住まいの地域はどちらですか?',
+    areaHint: '任意ですが、とても参考になります!例:カムデン、クロイドン',
+    noticeTitle: 'このアンケートについて',
+    notice: [
+      'このアンケートは匿名です。お名前やメールアドレスはお聞きしません。回答に個人情報を書かないようお願いします。',
+      '回答は Japanese Events London の主催者ポール・ウッズに送られ、ミートアップの企画にのみ使用します。確認が済むまでウェブサイトのホスティング会社 Netlify のフォーム受信箱に保管され、確認後(遅くとも12か月以内)に削除します。',
+    ],
+    noticeMore: '詳しくは',
+    privacyLink: 'プライバシーポリシー(英語)',
+    submit: '回答を送信する',
+    ok: 'ありがとうございます!回答を送信しました。',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={text.title} description={text.description}>
+  <section class="section">
+    <div class="wrap" style="max-width: 780px;">
+      <p class="eyebrow">{text.eyebrow}</p>
+      <h1 class="display">{text.h1}</h1>
+      {text.lede.map((p) => <p class="lede">{p}</p>)}
+
+      <form
+        class="form form--spaced"
+        name="meetup-survey"
+        method="post"
+        action={lang === 'ja' ? '/ja/thanks/' : '/thanks/'}
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        data-simple-form
+        {...formMsgs(lang, text.ok)}
+      >
+        <input type="hidden" name="form-name" value="meetup-survey" />
+        <input type="hidden" name="language" value={lang} />
+        <div class="hp" aria-hidden="true">
+          <label>{hp} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </div>
+
+        {
+          questions.map((q, i) => (
+            <fieldset class="field">
+              <legend>
+                {i + 1}. {q.label[lang]} {q.hint && <span class="hint">{q.hint[lang]}</span>}
+              </legend>
+              <div class="choice-stack">
+                {q.options.map((o) => (
+                  <label class="choice">
+                    <input type={q.type} name={q.name} value={o.value} /> {o[lang]}
+                  </label>
+                ))}
+              </div>
+              <div class="field">
+                <label for={q.more.name}>
+                  {q.more[lang]} <span class="hint">{text.optional}</span>
+                </label>
+                <textarea id={q.more.name} name={q.more.name} rows="3" maxlength={TEXT_MAX} />
+              </div>
+            </fieldset>
+          ))
+        }
+
+        <div class="field">
+          <label for="area">
+            {questions.length + 1}. {text.area} <span class="hint">{text.areaHint}</span>
+          </label>
+          <input id="area" name="area" type="text" maxlength="100" autocomplete="off" />
+        </div>
+
+        <div class="notice">
+          <h2>{text.noticeTitle}</h2>
+          {text.notice.map((p) => <p>{p}</p>)}
+          <p style="margin-bottom: 0;">
+            {text.noticeMore} <a href="/privacy/">{text.privacyLink}</a>{lang === 'ja' ? 'をご覧ください。' : '.'}
+          </p>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn" type="submit">{text.submit}</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>

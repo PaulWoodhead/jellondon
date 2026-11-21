@@ -20,7 +20,14 @@ export async function send(form: HTMLFormElement): Promise<boolean> {
   if (button) button.disabled = true;
   say(form, msg(form, 'Sending'));
   try {
-    const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+    // Tick boxes that share a name (e.g. several interests) are joined into one "a, b, c" answer,
+    // so Netlify shows them all instead of only the last one.
+    const fields = new Map<string, string[]>();
+    for (const [key, value] of new FormData(form)) {
+      if (typeof value !== 'string') continue;
+      fields.set(key, [...(fields.get(key) ?? []), value]);
+    }
+    const body = new URLSearchParams([...fields].map(([k, v]) => [k, v.join(', ')])).toString();
     if (import.meta.env.DEV) {
       // The local preview has no Netlify behind it: show what would be sent, and pretend it worked.
       console.info('[dev] Would send to Netlify Forms:', Object.fromEntries(new URLSearchParams(body)));

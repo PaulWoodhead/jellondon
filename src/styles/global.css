@@ -1152,6 +1152,19 @@ p {
   gap: 0.6rem;
 }
 
+/* Longer answers: one choice per line, as full-width rounded boxes */
+.choice-stack {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field .choice-stack .choice {
+  display: flex;
+  border-radius: 14px;
+  padding: 0.65rem 1rem;
+  line-height: 1.35;
+}
+
 .field .choice {
   position: relative;
   display: inline-flex;
