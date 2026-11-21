@@ -1,9 +1,8 @@
 ---
-// Event feedback form, sent through Netlify Forms (form name: "feedback").
-// Wording is a first draft, to be adapted later.
+// Venue feedback: anonymous survey about the meetup (venue, location, interests), sent through Netlify Forms (form name: "venue-feedback").
+// Option values are always in English, so EN and JA answers can be compared side by side in Netlify.
 import Base from '../layouts/Base.astro';
 import type { Lang } from '../data/events';
-import { pastEvents } from '../data/events';
 import { formMsgs, t } from '../data/ui';
 
 interface Props {
@@ -13,88 +12,123 @@ const { lang } = Astro.props;
 const hp = t(lang).form.honeypot;
 const TEXT_MAX = 2000;
 
+type Opt = { value: string; en: string; ja: string };
+type Question = {
+  name: string;
+  type: 'radio' | 'checkbox';
+  label: { en: string; ja: string };
+  hint?: { en: string; ja: string };
+  options: Opt[];
+  more: { name: string; en: string; ja: string };
+};
+
+const questions: Question[] = [
+  {
+    name: 'venueType',
+    type: 'radio',
+    label: { en: 'Type of venue', ja: '会場のタイプ' },
+    options: [
+      { value: 'Traditional English pub', en: 'Traditional English pub', ja: '伝統的なイギリスのパブ' },
+      { value: 'Modern bar', en: 'Modern bar', ja: 'モダンなバー' },
+      { value: 'Other', en: 'Other (please write below)', ja: 'その他(下にご記入ください)' },
+    ],
+    more: { name: 'venueOther', en: 'Other type of venue, or any thoughts', ja: 'その他の会場タイプ・ご意見' },
+  },
+  {
+    name: 'location',
+    type: 'radio',
+    label: { en: 'Location', ja: '場所' },
+    options: [
+      {
+        value: 'Very central',
+        en: 'Needs to be very central (Tottenham Court Road, Oxford Circus, Piccadilly Circus)',
+        ja: '中心部がいい(トッテナム・コート・ロード、オックスフォード・サーカス、ピカデリー・サーカス)',
+      },
+      { value: 'A little further out is fine', en: 'A little further out is fine', ja: '少し離れていても大丈夫' },
+      { value: 'Willing to travel further', en: 'I am willing to travel a bit further', ja: 'もう少し遠くても行きます' },
+    ],
+    more: { name: 'locationThoughts', en: 'Any thoughts on location', ja: '場所についてのご意見' },
+  },
+  {
+    name: 'interests',
+    type: 'checkbox',
+    label: { en: 'What is your main interest?', ja: '主な目的は何ですか?' },
+    hint: { en: 'Choose as many as you like', ja: '複数選択できます' },
+    options: [
+      { value: 'Practising Japanese/English', en: 'Practising Japanese/English', ja: '英語/日本語の練習' },
+      { value: 'Meeting people and making friends', en: 'Meeting people and making friends', ja: '人と出会い、友達をつくる' },
+      { value: 'Learning more about Japan', en: 'Learning more about Japan', ja: '日本についてもっと知る' },
+      { value: 'Travel', en: 'Talking about travel', ja: '旅行の話' },
+      {
+        value: 'Modern Japanese culture',
+        en: 'Talking about modern Japanese culture (manga, anime, gaming)',
+        ja: '現代の日本文化の話(マンガ、アニメ、ゲーム)',
+      },
+      { value: 'Traditional Japanese culture', en: 'Talking about traditional Japanese culture', ja: '伝統的な日本文化の話' },
+      { value: 'Music', en: 'Talking about music', ja: '音楽の話' },
+      { value: 'Other', en: 'Other (please write below)', ja: 'その他(下にご記入ください)' },
+    ],
+    more: { name: 'interestsOther', en: 'Tell us more, if you like', ja: 'よろしければ詳しくお聞かせください' },
+  },
+  {
+    name: 'matters',
+    type: 'checkbox',
+    label: { en: 'What matters to you?', ja: '大切なことは何ですか?' },
+    hint: { en: 'Choose as many as you like', ja: '複数選択できます' },
+    options: [
+      { value: 'Drinks prices', en: 'Drinks prices', ja: '飲み物の値段' },
+      { value: 'Space', en: 'Space', ja: '広さ' },
+      { value: 'Sitting down to chat', en: 'Being able to sit down to chat', ja: '座って話せること' },
+      { value: 'Moving around and mingling', en: 'Being able to move around and mingle', ja: '歩き回っていろいろな人と話せること' },
+    ],
+    more: { name: 'mattersThoughts', en: 'Any other thoughts', ja: 'その他のご意見' },
+  },
+];
+
 const text = {
   en: {
-    title: 'Event feedback',
-    description: 'Tell us what you thought of one of our nights. Anonymous unless you choose to give your name.',
-    eyebrow: 'ご感想 · Your thoughts',
-    h1: 'How was the night?',
-    lede: 'Paul reads every response. Answer as much or as little as you like. You don’t need to give your name.',
-    event: 'Which event?',
-    choose: 'Choose an event…',
-    other: 'Other…',
-    otherLabel: 'Which event was it?',
-    rating: 'Rate the event',
-    ratingHint: '1 = poor, 10 = excellent',
-    optional: 'Optional',
-    questions: [
-      { name: 'enjoyed', label: 'What did you enjoy?' },
-      { name: 'disliked', label: 'What didn’t you like?' },
-      { name: 'venue', label: 'What are your thoughts on the venue?' },
+    title: 'Venue feedback',
+    description: 'Anonymous venue feedback for our monthly Japanese–English language exchange meetup: venue, location and what you enjoy.',
+    eyebrow: '会場アンケート · Venue feedback',
+    h1: 'Help us shape the meetup',
+    lede: [
+      'We’d love to hear your thoughts on the meetup. This form is anonymous: it’s purely to understand what people like and what works for them.',
+      'With rising prices and fewer venue options in central London, we can’t promise changes, but we will read every response and we’re keen to hear what you think!',
     ],
-    name: 'Your name',
-    nameHint: 'Optional. Leave blank to stay anonymous.',
-    subscribe: 'Would you like to subscribe to the mailing list?',
-    subscribeHint: 'We’ll email you when new gigs and meetup dates are announced. Unsubscribe any time.',
-    yes: 'Yes',
-    no: 'No',
-    email: 'Your email address',
-    emailHint: 'Only needed if you choose Yes',
-    noticeTitle: 'How we use your feedback',
+    optional: 'Optional',
+    area: 'Which area do you live in?',
+    areaHint: 'Optional, but it helps us a lot! For example, Camden or Croydon.',
+    noticeTitle: 'About this survey',
     notice: [
-      'Your answers are used only to improve our events and plan new ones. You don’t need to give your name. If you do, it’s used only to know who the feedback came from.',
-      'Your feedback is sent to Paul Woods, the organiser of Japanese Events London. It is kept in the form inbox of our website host, Netlify, until it has been reviewed, then deleted, within 12 months at the latest. It isn’t shared with anyone else or used for marketing.',
-      'If you join our mailing list, we keep your email address (and name, if you gave one) only to send you event news. You can unsubscribe at any time, and we’ll delete your details.',
+      'This survey is anonymous: we don’t ask for your name or email. Please don’t include personal details in your answers.',
+      'Your answers go to Paul Woods, the organiser of Japanese Events London, and are used only to plan the meetup. They are kept in the form inbox of our website host, Netlify, until they have been reviewed, then deleted, within 12 months at the latest.',
     ],
     noticeMore: 'Full details are in our',
     privacyLink: 'privacy notice',
-    submit: 'Send feedback',
-    ok: 'Thank you! Your feedback has been sent.',
-    needEvent: 'Please choose which event this is about.',
-    needOther: 'Please tell us which event it was.',
-    needRating: 'Please choose a rating from 1 to 10.',
-    needSubscribe: 'Please choose Yes or No for the mailing list.',
+    submit: 'Send my answers',
+    ok: 'Thank you! Your answers have been sent.',
   },
   ja: {
-    title: 'イベントのご感想',
-    description: 'イベントのご感想をお聞かせください。お名前は任意です。',
-    eyebrow: 'Your thoughts · ご感想',
-    h1: 'イベントはいかがでしたか?',
-    lede: 'いただいたご感想はすべてポールが読んでいます。答えられる質問だけで大丈夫です。お名前は任意です。',
-    event: 'どのイベントですか?',
-    choose: 'イベントを選んでください…',
-    other: 'その他…',
-    otherLabel: 'イベント名',
-    rating: 'イベントの評価',
-    ratingHint: '1 = 良くない、10 = 最高',
-    optional: '任意',
-    questions: [
-      { name: 'enjoyed', label: '楽しかったことは何ですか?' },
-      { name: 'disliked', label: '良くなかった点はありますか?' },
-      { name: 'venue', label: '会場についてのご意見をお聞かせください。' },
+    title: '会場についてのアンケート',
+    description: '毎月の日英ランゲージ・エクスチェンジ・ミートアップについての匿名アンケートです。会場、場所、楽しみにしていることをお聞かせください。',
+    eyebrow: 'Venue feedback · 会場アンケート',
+    h1: 'ミートアップについてご意見をください',
+    lede: [
+      'ミートアップについて、皆さんのご意見をお聞かせください。このアンケートは匿名で、皆さんが何を楽しみ、何が参加しやすいかを知るためだけのものです。',
+      'ロンドン中心部では物価の上昇や会場の選択肢の減少もあり、必ず変更できるとはお約束できませんが、いただいた回答はすべて確認します。ぜひご意見をお聞かせください!',
     ],
-    name: 'お名前',
-    nameHint: '任意。空欄なら匿名になります。',
-    subscribe: 'メーリングリストに登録しますか?',
-    subscribeHint: '新しいライブやミートアップの日程をメールでお知らせします。いつでも配信停止できます。',
-    yes: 'はい',
-    no: 'いいえ',
-    email: 'メールアドレス',
-    emailHint: '「はい」を選んだ場合のみ',
-    noticeTitle: 'ご感想の取り扱いについて',
+    optional: '任意',
+    area: 'お住まいの地域はどちらですか?',
+    areaHint: '任意ですが、とても参考になります!例:カムデン、クロイドン',
+    noticeTitle: 'このアンケートについて',
     notice: [
-      'いただいた回答は、イベントの改善と今後の企画のためにのみ使用します。お名前は任意です。ご記入いただいた場合は、どなたからのご感想かを知るためにのみ使用します。',
-      'ご感想は Japanese Events London の主催者ポール・ウッズに送られます。確認が済むまでウェブサイトのホスティング会社 Netlify のフォーム受信箱に保管され、確認後(遅くとも12か月以内)に削除します。第三者と共有したり、宣伝に使用したりすることはありません。',
-      'メーリングリストに登録された場合、メールアドレス(とご記入いただいたお名前)はイベント情報の送信にのみ使用します。いつでも配信停止でき、その際は情報を削除します。',
+      'このアンケートは匿名です。お名前やメールアドレスはお聞きしません。回答に個人情報を書かないようお願いします。',
+      '回答は Japanese Events London の主催者ポール・ウッズに送られ、ミートアップの企画にのみ使用します。確認が済むまでウェブサイトのホスティング会社 Netlify のフォーム受信箱に保管され、確認後(遅くとも12か月以内)に削除します。',
     ],
     noticeMore: '詳しくは',
     privacyLink: 'プライバシーポリシー(英語)',
-    submit: '送信する',
-    ok: 'ありがとうございます!ご感想を送信しました。',
-    needEvent: 'どのイベントについてか選んでください。',
-    needOther: 'イベント名を入力してください。',
-    needRating: '1〜10の評価を選んでください。',
-    needSubscribe: 'メーリングリストについて「はい」か「いいえ」を選んでください。',
+    submit: '回答を送信する',
+    ok: 'ありがとうございます!回答を送信しました。',
   },
 }[lang];
 ---
@@ -104,92 +138,54 @@ const text = {
     <div class="wrap" style="max-width: 780px;">
       <p class="eyebrow">{text.eyebrow}</p>
       <h1 class="display">{text.h1}</h1>
-      <p class="lede">{text.lede}</p>
+      {text.lede.map((p) => <p class="lede">{p}</p>)}
 
       <form
-        id="feedback-form"
         class="form form--spaced"
-        name="feedback"
+        name="venue-feedback"
         method="post"
         action={lang === 'ja' ? '/ja/thanks/' : '/thanks/'}
         data-netlify="true"
         netlify-honeypot="bot-field"
-        novalidate
+        data-simple-form
         {...formMsgs(lang, text.ok)}
-        data-msg-need-event={text.needEvent}
-        data-msg-need-other={text.needOther}
-        data-msg-need-rating={text.needRating}
-        data-msg-need-subscribe={text.needSubscribe}
-        data-msg-email-bad={t(lang).form.emailBad}
       >
-        <input type="hidden" name="form-name" value="feedback" />
+        <input type="hidden" name="form-name" value="venue-feedback" />
         <input type="hidden" name="language" value={lang} />
         <div class="hp" aria-hidden="true">
           <label>{hp} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
         </div>
 
-        <!-- 1. Which event -->
-        <div class="field">
-          <label for="event">{text.event}</label>
-          <select id="event" name="event" required>
-            <option value="" disabled selected>{text.choose}</option>
-            {pastEvents.map((e) => <option value={e.slug}>{e.dateLabel[lang]} · {e.title[lang]}</option>)}
-            <option value="other">{text.other}</option>
-          </select>
-          <div class="field" id="event-other-wrap" hidden>
-            <label for="eventOther">{text.otherLabel}</label>
-            <input id="eventOther" name="eventOther" type="text" maxlength="150" autocomplete="off" />
-          </div>
-        </div>
-
-        <!-- 2. Rating -->
-        <fieldset class="field">
-          <legend>{text.rating} <span class="hint">{text.ratingHint}</span></legend>
-          <div class="rating">
-            {
-              Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
-                <label class="rating__opt">
-                  <input type="radio" name="rating" value={n} required />
-                  <span>{n}</span>
-                </label>
-              ))
-            }
-          </div>
-        </fieldset>
-
-        <!-- 3–5. Free-text questions -->
         {
-          text.questions.map((q) => (
-            <div class="field">
-              <label for={q.name}>
-                {q.label} <span class="hint">{text.optional}</span>
-              </label>
-              <textarea id={q.name} name={q.name} rows="4" maxlength={TEXT_MAX} />
-            </div>
+          questions.map((q, i) => (
+            <fieldset class="field">
+              <legend>
+                {i + 1}. {q.label[lang]} {q.hint && <span class="hint">{q.hint[lang]}</span>}
+              </legend>
+              <div class="choice-stack">
+                {q.options.map((o) => (
+                  <label class="choice">
+                    <input type={q.type} name={q.name} value={o.value} /> {o[lang]}
+                  </label>
+                ))}
+              </div>
+              <div class="field">
+                <label for={q.more.name}>
+                  {q.more[lang]} <span class="hint">{text.optional}</span>
+                </label>
+                <textarea id={q.more.name} name={q.more.name} rows="3" maxlength={TEXT_MAX} />
+              </div>
+            </fieldset>
           ))
         }
 
-        <!-- Name -->
         <div class="field">
-          <label for="name">{text.name} <span class="hint">{text.nameHint}</span></label>
-          <input id="name" name="name" type="text" maxlength="100" autocomplete="name" />
+          <label for="area">
+            {questions.length + 1}. {text.area} <span class="hint">{text.areaHint}</span>
+          </label>
+          <input id="area" name="area" type="text" maxlength="100" autocomplete="off" />
         </div>
 
-        <!-- 6. Mailing list: opt-in, nothing pre-selected -->
-        <fieldset class="field">
-          <legend>{text.subscribe}</legend>
-          <p class="hint" style="margin: 0 0 0.6rem;">{text.subscribeHint}</p>
-          <div class="choice-row">
-            <label class="choice"><input type="radio" name="subscribe" value="yes" required /> {text.yes}</label>
-            <label class="choice"><input type="radio" name="subscribe" value="no" required /> {text.no}</label>
-          </div>
-          <div class="field" id="email-wrap">
-            <label for="email">{text.email} <span class="hint">{text.emailHint}</span></label>
-            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" />
-          </div>
-        </fieldset>
-
-        <!-- Privacy notice -->
         <div class="notice">
           <h2>{text.noticeTitle}</h2>
           {text.notice.map((p) => <p>{p}</p>)}
@@ -206,5 +202,3 @@ const text = {
     </div>
   </section>
 </Base>
-
-<script src="../scripts/feedback.ts"></script>

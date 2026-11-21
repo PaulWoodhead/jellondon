@@ -14,7 +14,7 @@ const { lang, event: e } = Astro.props;
 const s = t(lang);
 const past = isPast(e);
 const prefix = lang === 'ja' ? '/ja' : '';
-const feedbackHref = `${prefix}/feedback/?event=${e.slug}`;
+const feedbackHref = `${prefix}/feedback/`;
 ---
 
 <Base lang={lang} title={e.title[lang]} description={e.description[lang]} image={e.image}>
@@ -82,11 +82,13 @@ const feedbackHref = `${prefix}/feedback/?event=${e.slug}`;
           {
             past ? (
               <>
-                <div class="box">
-                  <h2 style="font-size: 1.4rem;">{s.event.feedbackTitle}</h2>
-                  <p>{s.event.feedbackText}</p>
-                  <a class="btn" href={feedbackHref}>{s.event.feedbackCta}</a>
-                </div>
+                {e.kind === 'meetup' && (
+                  <div class="box">
+                    <h2 style="font-size: 1.4rem;">{s.event.feedbackTitle}</h2>
+                    <p>{s.event.feedbackText}</p>
+                    <a class="btn" href={feedbackHref}>{s.event.feedbackCta}</a>
+                  </div>
+                )}
                 <div class="box">
                   <h2 style="font-size: 1.4rem;">{s.event.finishedTitle}</h2>
                   <p>{s.event.finishedText}</p>
