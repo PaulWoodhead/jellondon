@@ -481,10 +481,6 @@ p {
   margin-bottom: 1.1rem;
 }
 
-.hero h1 span {
-  display: block;
-}
-
 .hero .lede {
   margin-bottom: 1.9rem;
 }
@@ -1473,4 +1469,9 @@ p {
   .hero__tagline span {
     white-space: nowrap;
   }
+}
+
+/* Black letters inside the red outline (e.g. "London" in the site name). */
+.display .fill-ink {
+  color: var(--ink);
 }
