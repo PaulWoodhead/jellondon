@@ -1452,9 +1452,10 @@ p {
 
 .hero__tagline {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4.2vw, 3rem);
-  line-height: 1.12;
-  margin: 0 0 1.1rem;
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  margin: 0 0 1.5rem;
   overflow-wrap: anywhere;
 }
 
@@ -1463,5 +1464,13 @@ p {
 }
 
 .hero__tagline:lang(ja) {
-  font-size: clamp(1.65rem, 3.9vw, 2.8rem);
+  font-size: clamp(1.5rem, 3.4vw, 2.45rem);
+}
+
+/* Wide screens: each headline line stays whole, so "& make new friends."
+   runs across the width of the intro text below it. */
+@media (min-width: 900px) {
+  .hero__tagline span {
+    white-space: nowrap;
+  }
 }
