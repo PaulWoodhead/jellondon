@@ -836,10 +836,14 @@ p {
 }
 
 /* FAQ: open/close questions */
+#faq h2 {
+  margin-bottom: 0.15em;
+}
+
 .faq {
-  margin-top: 2rem;
+  margin-top: 0;
   display: grid;
-  gap: 0.9rem;
+  gap: 0.7rem;
   max-width: 62rem;
 }
 
@@ -857,7 +861,7 @@ p {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 1.25rem;
+  padding: 0.6rem 1.25rem;
   font-weight: 800;
   font-size: 1.05rem;
 }
@@ -871,8 +875,8 @@ p {
   flex: none;
   display: grid;
   place-items: center;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: 1.6rem;
+  height: 1.6rem;
   border-radius: 50%;
   background: var(--red);
   color: #fff;
@@ -887,7 +891,7 @@ p {
 
 .faq__item p {
   margin: 0;
-  padding: 0 1.25rem 1.2rem;
+  padding: 0 1.25rem 0.9rem;
   max-width: 70ch;
 }
 

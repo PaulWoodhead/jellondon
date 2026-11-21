@@ -116,8 +116,8 @@ export const ui = {
       ],
     },
     faq: {
-      eyebrow: 'よくある質問 · FAQ',
-      title: 'Japanese meetups, gigs and culture in London: your questions',
+      eyebrow: 'よくある質問',
+      title: 'FAQ',
       items: [
         {
           q: 'Where can I find a Japanese meetup in London?',
@@ -324,8 +324,8 @@ export const ui = {
       ],
     },
     faq: {
-      eyebrow: 'FAQ · よくある質問',
-      title: 'ロンドンの日本人交流会・ライブ・日本文化:よくある質問',
+      eyebrow: 'FAQ',
+      title: 'よくある質問',
       items: [
         {
           q: 'ロンドンで日本人と交流できるイベントはありますか?',
