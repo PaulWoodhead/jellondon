@@ -2,7 +2,7 @@
 
 This note explains what the website is made of, the computer languages it uses, and how a change goes from this PC to the live site. It's written for Paul, with some technical detail for anyone helping in future.
 
-Live site: https://japanese-events-london.netlify.app/
+Live site: https://japaneseeventslondon.com/ (also jelevents.com, and the original https://japanese-events-london.netlify.app/)
 
 ---
 

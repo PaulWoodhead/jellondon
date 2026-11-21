@@ -5,3 +5,22 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Send the other addresses to the main one (japaneseeventslondon.com), keeping the page path.
+[[redirects]]
+  from = "https://jelevents.com/*"
+  to = "https://japaneseeventslondon.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.jelevents.com/*"
+  to = "https://japaneseeventslondon.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://japanese-events-london.netlify.app/*"
+  to = "https://japaneseeventslondon.com/:splat"
+  status = 301
+  force = true

@@ -76,4 +76,10 @@ Sending options on Netlify (to decide at the start of the build):
 - **Fonts (decided 2026-11-20): Paul Woods Display with the outlined lettering for headings, buttons and labels.** Dela Gothic One is kept only as the automatic fallback for Japanese characters. Body text: Nunito, with Zen Kaku Gothic New for Japanese. The A/B switcher and the "original" style have been removed.
 
 ## Decisions still to make
-- Custom domain name and registrar (later).
+- (None open.)
+
+## Domains (set up 2026-11-21)
+- **Main address: https://japaneseeventslondon.com** (no www; Paul's choice). Aliases in Netlify: jelevents.com, www.jelevents.com (www.japaneseeventslondon.com is automatic). All registered at Fasthosts, DNS stays at Fasthosts (nameservers ns1–3.livedns.co.uk): A @ → 75.2.60.5, CNAME www → japanese-events-london.netlify.app, on both domains. No email (MX) on either domain.
+- Free Let’s Encrypt certificate from Netlify covers all four names, renews automatically. Don't buy SSL from Fasthosts.
+- `site` in astro.config.mjs is https://japaneseeventslondon.com. netlify.toml 301-redirects jelevents.com, www.jelevents.com and the .netlify.app address to it.
+- Guide for Paul: Downloads\JEL-domains-and-certificates.docx.

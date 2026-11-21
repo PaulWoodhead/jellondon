@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://japanese-events-london.netlify.app',
+  site: 'https://japaneseeventslondon.com',
   devToolbar: { enabled: false },
   vite: {
     build: {
