@@ -50,6 +50,9 @@ const dateTiles = meetupDates.map((d) => ({
         </div>
       </div>
       <div class="hero__art">
+        <a class="hero__meetup" href={links.meetup} target="_blank" rel="noopener">
+          <img src="/img/meetup-name-tag.png" alt={s.monthly.logoAlt} width="480" height="360" />
+        </a>
         <div class="sun">
           <img src="/img/logo-mark.png" alt="" width="192" height="192" />
         </div>
@@ -96,7 +99,9 @@ const dateTiles = meetupDates.map((d) => ({
       }
 
       <article class="box meetup-card">
-        <span class="meetup-card__kanji" aria-hidden="true">{s.monthly.kanji}</span>
+        <a class="meetup-card__logo" href={links.meetup} target="_blank" rel="noopener">
+          <img src="/img/meetup-name-tag.png" alt={s.monthly.logoAlt} width="480" height="360" loading="lazy" decoding="async" />
+        </a>
         <span class="tag tag--red">{s.monthly.tag}</span>
         <h3>{s.monthly.title}</h3>
         <p class="meetup-card__sub">{s.monthly.sub}</p>

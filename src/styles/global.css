@@ -489,13 +489,47 @@ p {
 .hero__art {
   position: relative;
   justify-self: center;
-  width: min(100%, 400px);
+  width: min(100%, 340px);
+}
+
+/* Paul's Meetup name tag, overlapping the top left of the red circle */
+.hero__meetup {
+  position: absolute;
+  z-index: 2;
+  top: -2rem;
+  left: -3rem;
+  width: 58%;
+  transform: rotate(-6deg);
+  transition: transform 0.15s ease;
+  filter: drop-shadow(4px 5px 0 rgba(31, 27, 24, 0.85));
+}
+
+.hero__meetup:hover {
+  transform: rotate(-9deg) scale(1.05);
+}
+
+.hero__meetup img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .sun {
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--red);
+  /* Soft white "sun rays" rings fading out from the logo into the red */
+  background:
+    radial-gradient(
+      circle closest-side,
+      transparent 0 60%,
+      rgba(255, 255, 255, 0.22) 60% 67%,
+      transparent 67% 73%,
+      rgba(255, 255, 255, 0.12) 73% 79%,
+      transparent 79% 85%,
+      rgba(255, 255, 255, 0.06) 85% 91%,
+      transparent 91%
+    ),
+    var(--red);
   border: 5px solid var(--ink);
   box-shadow: 12px 14px 0 var(--ink);
   display: grid;
@@ -504,9 +538,9 @@ p {
 }
 
 .sun img {
-  width: 54%;
-  border-radius: 50%;
-  border: 5px solid var(--ink);
+  width: 60%;
+  /* Trim the image to the logo's own black ring, so there's no extra border or white edge */
+  clip-path: circle(48.3%);
   transform: rotate(-4deg);
 }
 
@@ -530,7 +564,12 @@ p {
   }
   .hero__art {
     order: -1;
-    width: min(70%, 280px);
+    width: min(62%, 240px);
+  }
+
+  .hero__meetup {
+    left: -1.5rem;
+    top: -1rem;
   }
 }
 
@@ -621,8 +660,39 @@ p {
   user-select: none;
 }
 
-.meetup-card > *:not(.meetup-card__kanji) {
+.meetup-card > *:not(.meetup-card__kanji):not(.meetup-card__logo) {
   position: relative;
+}
+
+/* Paul's Meetup name-tag logo, top right of the monthly meetup box (links to the group) */
+.meetup-card__logo {
+  float: right;
+  width: clamp(150px, 26%, 240px);
+  margin: 0 0 1rem 1.5rem;
+  transition: transform 0.15s ease;
+}
+
+.meetup-card__logo:hover {
+  transform: rotate(-3deg) scale(1.04);
+}
+
+.meetup-card__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.meetup-dates__title {
+  clear: both;
+}
+
+@media (max-width: 560px) {
+  .meetup-card__logo {
+    float: none;
+    display: block;
+    width: 170px;
+    margin: 0 0 1rem;
+  }
 }
 
 .meetup-card h3 {

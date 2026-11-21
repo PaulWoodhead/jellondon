@@ -43,6 +43,7 @@ export const ui = {
       sub: '日英ミートアップパーティー · Penderel’s Oak (basement), 283–288 High Holborn, WC1V 7HP',
       text: 'On the second Tuesday of every month we meet in the basement of Penderel’s Oak in Holborn for language exchange, networking and good conversation. We advertise on Japanese sites too, so it’s a great mix of people, and there’s a lively music crowd. No booking needed: drop in any time from 7pm.',
       datesTitle: 'Next dates',
+      logoAlt: 'ポールの日英 Meetup: our group on Meetup',
       dateTime: '7pm',
     },
     welcome: {
@@ -216,6 +217,7 @@ export const ui = {
       sub: 'Monthly Japanese–English Meetup · Penderel’s Oak(地下)、283–288 High Holborn, WC1V 7HP',
       text: '毎月第2火曜日の19時から、ホルボーンのパブ Penderel’s Oak の地下で、言語交換と交流のためのミートアップを開催しています。日本のサイトでも告知しているので、日本人と英語話者がバランスよく集まり、音楽好きの方もたくさん参加しています。予約不要、途中参加も大歓迎です。',
       datesTitle: '次回の日程',
+      logoAlt: 'ポールの日英 Meetup(Meetupのグループページ)',
       dateTime: '19:00〜',
     },
     welcome: {
