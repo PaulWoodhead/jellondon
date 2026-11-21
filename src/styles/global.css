@@ -1475,3 +1475,32 @@ p {
 .display .fill-ink {
   color: var(--ink);
 }
+
+/* Hero spacing: the name sits near the top, and the "Enjoy Japan in London"
+   banner has equal space above and below it. */
+.hero__inner {
+  padding-top: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.hero h1.hero__name {
+  margin-bottom: 0;
+}
+
+.hero .pill-tag {
+  margin-top: var(--banner-gap);
+  margin-bottom: var(--banner-gap);
+}
+
+.hero {
+  --banner-gap: 1.1rem;
+}
+
+.hero__inner {
+  row-gap: 0;
+}
+
+@media (max-width: 820px) {
+  .hero__art {
+    margin-bottom: 2rem;
+  }
+}
