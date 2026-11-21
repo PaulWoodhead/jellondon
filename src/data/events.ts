@@ -27,6 +27,40 @@ export interface EventItem {
 
 export const events: EventItem[] = [
   {
+    slug: 'monthly-meetup-2027-03-09',
+    date: '2027-03-09',
+    kind: 'meetup',
+    title: { en: 'Monthly Japanese Meetup 日英ミートアップパーティー', ja: '日英ミートアップパーティー(毎月開催)' },
+    dateLabel: { en: 'Tue, 9 Mar 2027', ja: '2027年3月9日(火)' },
+    time: { en: 'Tue, 9 Mar 2027 · 7pm – 11:30pm', ja: '2027年3月9日(火) · 19:00〜23:30' },
+    venue: 'Penderel’s Oak',
+    venueArea: 'Holborn',
+    address: 'Basement, 283–288 High Holborn, WC1V 7HP (Holborn or Chancery Lane stations)',
+    mapsQuery: "Penderel's Oak, 283-288 High Holborn, London WC1V 7HP",
+    meetupUrl: 'https://www.meetup.com/japanese-34/events/',
+    description: {
+      en: 'Our March monthly Japanese meetup in London. Japanese/English language exchange and networking in the basement of Penderel’s Oak, Holborn, for anyone with a genuine interest in Japan: beginners, fluent speakers and native Japanese speakers all welcome. No booking needed, so come along any time during the evening. Entry is a voluntary £1 towards running costs.',
+      ja: '3月の月例日英交流会。ホルボーンのパブ Penderel’s Oak 地下で開催する、日本に興味のある方のための日本語・英語の言語交換と交流会です。初心者からネイティブまで大歓迎。予約不要、途中参加もOKです。参加費は運営費として任意の£1です。',
+    },
+  },
+  {
+    slug: 'monthly-meetup-2027-02-09',
+    date: '2027-02-09',
+    kind: 'meetup',
+    title: { en: 'Monthly Japanese Meetup 日英ミートアップパーティー', ja: '日英ミートアップパーティー(毎月開催)' },
+    dateLabel: { en: 'Tue, 9 Feb 2027', ja: '2027年2月9日(火)' },
+    time: { en: 'Tue, 9 Feb 2027 · 7pm – 11:30pm', ja: '2027年2月9日(火) · 19:00〜23:30' },
+    venue: 'Penderel’s Oak',
+    venueArea: 'Holborn',
+    address: 'Basement, 283–288 High Holborn, WC1V 7HP (Holborn or Chancery Lane stations)',
+    mapsQuery: "Penderel's Oak, 283-288 High Holborn, London WC1V 7HP",
+    meetupUrl: 'https://www.meetup.com/japanese-34/events/',
+    description: {
+      en: 'Our February monthly Japanese meetup in London. Japanese/English language exchange and networking in the basement of Penderel’s Oak, Holborn, for anyone with a genuine interest in Japan: beginners, fluent speakers and native Japanese speakers all welcome. No booking needed, so come along any time during the evening. Entry is a voluntary £1 towards running costs.',
+      ja: '2月の月例日英交流会。ホルボーンのパブ Penderel’s Oak 地下で開催する、日本に興味のある方のための日本語・英語の言語交換と交流会です。初心者からネイティブまで大歓迎。予約不要、途中参加もOKです。参加費は運営費として任意の£1です。',
+    },
+  },
+  {
     slug: 'monthly-meetup-2027-01-12',
     date: '2027-01-12',
     kind: 'meetup',

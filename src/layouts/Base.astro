@@ -29,6 +29,7 @@ const jaPath = lang === 'ja' ? path : altPath;
 // Section links point at the home page of the same language.
 const homeHash = (id: string) => `${s.home}#${id}`;
 const feedbackPath = lang === 'ja' ? '/ja/feedback/' : '/feedback/';
+const guidePath = lang === 'ja' ? '/ja/japan-in-london/' : '/japan-in-london/';
 ---
 
 <!doctype html>
@@ -84,6 +85,7 @@ const feedbackPath = lang === 'ja' ? '/ja/feedback/' : '/feedback/';
           <a href={homeHash('join')}>{s.nav.join}</a>
           <a href={homeHash('about')}>{s.nav.about}</a>
           <a href={homeHash('links')}>{s.nav.links}</a>
+          <a href={guidePath} aria-current={path.startsWith(guidePath) ? 'page' : undefined}>{s.nav.guide}</a>
           <a href={feedbackPath} aria-current={path.startsWith(feedbackPath) ? 'page' : undefined}>{s.nav.feedback}</a>
           <a href={homeHash('contact')}>{s.nav.contact}</a>
         </nav>
@@ -114,6 +116,7 @@ const feedbackPath = lang === 'ja' ? '/ja/feedback/' : '/feedback/';
           <li><a href={links.instagram} rel="noopener">Instagram</a></li>
           <li><a href={links.facebook} rel="noopener">Facebook</a></li>
           <li><a href={links.meetup} rel="noopener">Meetup</a></li>
+          <li><a href={guidePath}>{s.nav.guide}</a></li>
           <li><a href={feedbackPath}>{s.nav.feedback}</a></li>
           <li><a href="/privacy/">{s.footer.privacy}</a></li>
         </ul>

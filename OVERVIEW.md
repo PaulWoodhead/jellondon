@@ -10,8 +10,9 @@ Live site: https://japaneseeventslondon.com/ (also jelevents.com, and the origin
 
 | Page | English | Japanese | What it does |
 |---|---|---|---|
-| Home | `/` | `/ja/` | Hero, upcoming events, monthly meetup with the next dates, "New to Events?", About Paul, Links ("Friends and favourites"), recent nights, mailing list sign-up, contact form |
+| Home | `/` | `/ja/` | Hero, upcoming events, monthly meetup with the next dates, FAQ, "New to Events?", About Paul, Links ("Friends and favourites"), recent nights, mailing list sign-up, contact form |
 | Event pages | `/events/<name>/` | `/ja/events/<name>/` | One page per event: poster, date, venue, map link, line-up, tickets and Meetup RSVP |
+| Japan in London guide | `/japan-in-london/` | `/ja/japan-in-london/` | A round-up of Japanese meetups, gigs, culture, festivals and food in London and the UK (helps people find us on Google) |
 | Venue feedback | `/feedback/` | `/ja/feedback/` | Anonymous survey about the meetup venue and location |
 | Thank you | `/thanks/` | `/ja/thanks/` | Shown after sending a form |
 | Privacy notice | `/privacy/` | (English only for now) | What we collect through the forms and why |
@@ -110,6 +111,13 @@ There are three forms: **venue-feedback**, **updates** (the mailing list) and **
 4. **Spam protection:** a hidden "honeypot" box that only robots fill in, plus Netlify's own spam filter.
 5. In the local preview the forms only *pretend* to send, so testing is safe.
 
+### Search engines (SEO)
+- **Titles and descriptions** use the words people search for ("Japanese meetup London", "Japanese gigs London"…), plus Japanese ones (日本人 交流会 ロンドン, ワーホリ, 留学) for Japanese speakers. Home page text: `ui.ts`; guide page: `src/data/guide.ts`.
+- **Structured data** (`src/data/seo.ts`): hidden labels that tell Google who we are (organisation), our FAQ, and each event's date, time, venue, postcode, line-up and tickets, so events can appear in Google's event listings.
+- **Sitemap** at `/sitemap.xml` (made automatically from the pages and events) and **robots.txt** pointing to it.
+- English and Japanese pages are linked as translations of each other (hreflang); thank-you and error pages are hidden from search.
+- **Off-site** (Paul): Google Search Console and Bing Webmaster Tools, the site address on Meetup/Instagram/Facebook/Eventbrite, event listings (Embassy of Japan UK, Japan Society, JapanNakama), and links back from friends.
+
 ### Security
 `public/_headers` adds standard security settings to every page:
 - A **Content Security Policy** that only allows the site's own scripts and Google Fonts, and blocks other sites from embedding this one.
@@ -151,7 +159,7 @@ Claude always checks with Paul before anything goes live.
 3. Preview, then save and put live as above.
 
 ### Adding monthly meetup dates
-Add the date (as `YYYY-MM-DD`) to `meetupDates` in `src/data/events.ts`.
+Add the date (as `YYYY-MM-DD`) to `meetupDates` in `src/data/events.ts` for the calendar tiles, and copy a monthly meetup block in the same file so the date also gets its own event page (good for Google).
 
 ---
 

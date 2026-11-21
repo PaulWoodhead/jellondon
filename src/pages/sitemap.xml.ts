@@ -7,6 +7,7 @@ export const GET: APIRoute = ({ site }) => {
   // [English path, Japanese path or null]
   const pages: [string, string | null][] = [
     ['/', '/ja/'],
+    ['/japan-in-london/', '/ja/japan-in-london/'],
     ['/feedback/', '/ja/feedback/'],
     ...events.map((e): [string, string | null] => [`/events/${e.slug}/`, `/ja/events/${e.slug}/`]),
     ['/privacy/', null],

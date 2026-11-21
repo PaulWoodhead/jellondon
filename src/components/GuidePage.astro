@@ -1,0 +1,73 @@
+---
+// "Japan in London" guide page, shared by English (/japan-in-london/) and Japanese (/ja/japan-in-london/).
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../data/events';
+import { guide } from '../data/guide';
+import { SITE } from '../data/seo';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const g = guide[lang];
+const home = lang === 'ja' ? '/ja/' : '/';
+const pageUrl = new URL(Astro.url.pathname, SITE).href;
+const isExternal = (url: string) => url.startsWith('http');
+
+// Tells Google this page is a guide (a list of places and links) about Japan in London
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: g.h1,
+  description: g.description,
+  url: pageUrl,
+  inLanguage: lang === 'ja' ? 'ja' : 'en-GB',
+  about: ['Japanese culture in London', 'Japanese meetups in London', 'Japanese gigs in London'],
+  author: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Japanese Events London' },
+  publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'Japanese Events London' },
+  image: `${SITE}/img/jel-circle-logo.png`,
+};
+---
+
+<Base lang={lang} title={g.title} description={g.description} jsonLd={jsonLd}>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">{g.eyebrow}</p>
+      <h1 class="display" style="max-width: 20ch;">{g.h1}</h1>
+      {g.intro.map((p) => <p class="lede" style="max-width: 62ch;">{p}</p>)}
+
+      {
+        g.sections.map((sec) => (
+          <section class="guide-section" id={sec.id} aria-labelledby={`${sec.id}-title`}>
+            <h2 id={`${sec.id}-title`}>{sec.title}</h2>
+            {sec.intro && <p style="max-width: 62ch;">{sec.intro}</p>}
+            {sec.items.length > 0 && (
+              <ul class="guide-list">
+                {sec.items.map((it) => (
+                  <li>
+                    <h3>
+                      {it.url ? (
+                        <a href={it.url} {...(isExternal(it.url) ? { target: '_blank', rel: 'noopener' } : {})}>
+                          {it.name}
+                        </a>
+                      ) : (
+                        it.name
+                      )}
+                    </h3>
+                    <p>{it.text}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))
+      }
+
+      <div class="btn-row" style="margin-top: 2.5rem;">
+        <a class="btn" href={`${home}#events`}>{g.ctaEvents}</a>
+        <a class="btn btn--ghost" href={`${home}#updates`}>{g.ctaUpdates}</a>
+      </div>
+      <p class="guide-note">{g.note}</p>
+    </div>
+  </section>
+</Base>

@@ -12,7 +12,7 @@ export const ui = {
     siteDescription:
       'Japanese events in London: monthly Japanese–English language exchange meetups, Japanese gigs and live music, and Japanese culture nights. Friendly and open to all (18+).',
     skip: 'Skip to content',
-    nav: { events: 'Events', join: 'New to Events?', about: 'About', links: 'Links', contact: 'Contact', feedback: 'Feedback' },
+    nav: { events: 'Events', join: 'New to Events?', about: 'About', links: 'Links', guide: 'Japan in London', contact: 'Contact', feedback: 'Feedback' },
     joinUs: 'Join us',
     hero: {
       eyebrow: 'ロンドンで日本を楽しもう · Enjoy Japan in London',
@@ -30,7 +30,7 @@ export const ui = {
     marquee: ['City Pop', 'J-Rock', 'Enka', 'Shamisen', 'Visual-kei', 'Idol & alt idol', 'Showa classics', '日本語', 'Language exchange', 'Networking', 'New friends', '乾杯!'],
     upcoming: {
       eyebrow: 'イベント · What’s on',
-      title: 'Upcoming events',
+      title: 'Upcoming Japanese events in London',
       byEmail: 'Get new dates by email',
       none: 'New dates are coming soon.',
       noneLink: 'Join the mailing list',
@@ -39,7 +39,7 @@ export const ui = {
     monthly: {
       tag: 'Meetup',
       kanji: '毎月',
-      title: 'Monthly Japanese–English Meetup',
+      title: 'Monthly Japanese–English Meetup in London',
       sub: '日英ミートアップパーティー · Penderel’s Oak (basement), 283–288 High Holborn, WC1V 7HP',
       text: 'On the second Tuesday of every month we meet in the basement of Penderel’s Oak in Holborn for language exchange, networking and good conversation. We advertise on Japanese sites too, so it’s a great mix of people, and there’s a lively music crowd. No booking needed: drop in any time from 7pm.',
       datesTitle: 'Next dates',
@@ -115,6 +115,41 @@ export const ui = {
         },
       ],
     },
+    faq: {
+      eyebrow: 'よくある質問 · FAQ',
+      title: 'Japanese meetups, gigs and culture in London: your questions',
+      items: [
+        {
+          q: 'Where can I find a Japanese meetup in London?',
+          a: 'Our monthly Japanese–English meetup is on the second Tuesday of every month from 7pm, in the basement of Penderel’s Oak, 283–288 High Holborn, WC1V 7HP (Holborn or Chancery Lane stations). No booking needed: drop in any time, and it’s a voluntary £1 towards costs. With 8,500+ members on Meetup, it’s one of the biggest Japanese language exchange groups in London and the UK.',
+        },
+        {
+          q: 'Is there a Japanese language exchange in London for beginners?',
+          a: 'Yes. Complete beginners, fluent speakers and native Japanese speakers practising their English all come along, so you’ll always find someone at your level. You don’t need to speak any Japanese, and plenty of people come on their own.',
+        },
+        {
+          q: 'Where can I see Japanese bands and gigs in London?',
+          a: 'We put on Japanese live music nights in London with Gig Connection and friends: J-Rock, City Pop, visual-kei, idol and alt idol, Enka and shamisen, with bands over from Japan and Japanese musicians based in the UK. Upcoming Japanese gigs are listed on this site, with tickets on Eventbrite. For Japanese music releases in the UK, try JPU Records.',
+        },
+        {
+          q: 'What Japanese culture events are there in London?',
+          a: 'As well as our meetups and gigs, we help with Japanese theatre, dance and cultural events. Our Japan in London guide lists more places to enjoy Japanese culture, from Japan House London to the Kyoto Garden in Holland Park, plus festivals such as Hyper Japan and Japan Matsuri.',
+        },
+        {
+          q: 'I’ve just moved to London from Japan. Is this for me?',
+          a: 'Definitely. Many people on working holiday (Youth Mobility Scheme) visas, students and people who have moved for work come to make friends, practise English and find their feet in London. Come and say こんにちは!',
+        },
+        {
+          q: 'Are there Japanese events elsewhere in the UK?',
+          a: 'Our events are in London, but people travel from all over the UK to join us, and visitors from Japan often drop in too. Join the mailing list to hear about special events, and see our Japan in London guide for UK-wide festivals and listings.',
+        },
+        {
+          q: 'How much does it cost, and who can come?',
+          a: 'The monthly meetup is a voluntary £1. Gigs are ticketed: prices are on each event page, and advance tickets are usually cheaper. Everyone aged 18 and over is welcome, and there’s always a good mix of ages and backgrounds.',
+        },
+      ],
+      guideCta: 'Read our Japan in London guide',
+    },
     recent: { eyebrow: 'これまでのイベント', title: 'Recent nights' },
     updates: {
       title: '一緒に楽しもう! Come and join us.',
@@ -184,10 +219,10 @@ export const ui = {
     homeLabel: 'ホーム',
     otherLangLabel: 'English',
     otherLangName: '英語',
-    siteTitle: 'ロンドンの日本イベント・日英交流会・ライブ | Japanese Events London',
-    siteDescription: 'ロンドンの日本関連イベント。毎月の日英言語交換ミートアップ(交流会)、日本の音楽ライブ、日本文化イベントを開催しています。どなたでも大歓迎(18歳以上)。',
+    siteTitle: 'ロンドンの日本人交流会・日本イベント・ライブ | Japanese Events London',
+    siteDescription: 'ロンドンの日本人・日本好きのための交流会とイベント。毎月の日英言語交換ミートアップ(交流会)、日本の音楽ライブ、日本文化イベントを開催。ワーホリ・留学・駐在の方も大歓迎(18歳以上)。',
     skip: '本文へスキップ',
-    nav: { events: 'イベント', join: 'はじめての方へ', about: '主催者について', links: 'リンク', contact: 'お問い合わせ', feedback: 'ご感想' },
+    nav: { events: 'イベント', join: 'はじめての方へ', about: '主催者について', links: 'リンク', guide: 'ロンドンの日本', contact: 'お問い合わせ', feedback: 'ご感想' },
     joinUs: '参加する',
     hero: {
       eyebrow: 'Enjoy Japan in London · ロンドンで日本を楽しもう',
@@ -204,7 +239,7 @@ export const ui = {
     marquee: ['シティポップ', 'Jロック', '演歌', '三味線', 'ヴィジュアル系', 'アイドル&オルタナアイドル', '昭和歌謡', '日本語', '言語交換', '交流会', '新しい友達', 'Cheers!'],
     upcoming: {
       eyebrow: 'What’s on · イベント',
-      title: '今後のイベント',
+      title: 'ロンドンの日本イベント・今後の予定',
       byEmail: 'メールで新着情報を受け取る',
       none: '新しい日程は近日公開予定です。',
       noneLink: 'メーリングリストに登録',
@@ -288,6 +323,41 @@ export const ui = {
           buttons: [{ label: '@londonjapaneseevents', url: 'https://www.instagram.com/londonjapaneseevents/' }],
         },
       ],
+    },
+    faq: {
+      eyebrow: 'FAQ · よくある質問',
+      title: 'ロンドンの日本人交流会・ライブ・日本文化:よくある質問',
+      items: [
+        {
+          q: 'ロンドンで日本人と交流できるイベントはありますか?',
+          a: '毎月第2火曜日の19時から、ホルボーンのパブ Penderel’s Oak(283–288 High Holborn, WC1V 7HP)の地下で、日英交流会(言語交換ミートアップ)を開催しています。予約不要で途中参加も大歓迎、参加費は任意の£1です。Meetupのメンバーは8,500人以上で、ロンドンでも最大級の日英交流グループです。',
+        },
+        {
+          q: '英語に自信がなくても参加できますか?',
+          a: 'もちろんです。英語を練習したい日本人の方、日本語を勉強中の方、ネイティブの方まで、レベルはさまざまです。一人で参加する方もたくさんいます。',
+        },
+        {
+          q: 'ワーホリ・留学・駐在でロンドンに来たばかりです。参加しても大丈夫?',
+          a: '大歓迎です!ワーキングホリデー(Youth Mobility Scheme)、留学、お仕事でロンドンに来たばかりの方が、友達づくりや英語の練習、ロンドン生活の情報交換のために参加しています。',
+        },
+        {
+          q: 'ロンドンで日本のバンドのライブを見られますか?',
+          a: 'Gig Connectionなどの仲間と協力して、Jロック、シティポップ、ヴィジュアル系、アイドル・オルタナアイドル、演歌、三味線など、日本の音楽ライブをロンドンで開催しています。日本から来るバンドや、イギリス在住の日本人ミュージシャンが出演します。',
+        },
+        {
+          q: 'ロンドンで日本文化に触れられる場所はありますか?',
+          a: 'ガイドページ「ロンドンの日本」で、ジャパン・ハウス・ロンドンやホランドパークの京都庭園、ハイパージャパンやジャパン祭りなどのイベントをご紹介しています。',
+        },
+        {
+          q: 'ロンドン以外のイギリスでも開催していますか?',
+          a: 'イベントはロンドンで開催していますが、イギリス各地や日本からも参加者が来ています。特別イベントの情報はメーリングリストでお知らせします。',
+        },
+        {
+          q: '参加費や年齢制限は?',
+          a: '月例ミートアップは任意の£1です。ライブはチケット制で、料金は各イベントページに掲載しています(前売りがお得です)。18歳以上ならどなたでも参加でき、幅広い年代の方が集まっています。',
+        },
+      ],
+      guideCta: 'ガイド「ロンドンの日本」を読む',
     },
     recent: { eyebrow: 'Recent nights', title: 'これまでのイベント' },
     updates: {

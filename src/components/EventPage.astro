@@ -16,9 +16,13 @@ const s = t(lang);
 const past = isPast(e);
 const prefix = lang === 'ja' ? '/ja' : '';
 const feedbackHref = `${prefix}/feedback/`;
+const seoKind = {
+  en: { music: 'Japanese gig in London', meetup: 'Japanese meetup in London' },
+  ja: { music: 'ロンドンの日本音楽ライブ', meetup: 'ロンドンの日本人交流会' },
+};
 ---
 
-<Base lang={lang} title={e.title[lang]} description={e.description[lang]} image={e.image} jsonLd={eventLd(e, lang, new URL(Astro.url.pathname, Astro.site).href)}>
+<Base lang={lang} title={`${e.title[lang]} | ${seoKind[lang][e.kind]} (${e.dateLabel[lang]})`} description={e.description[lang]} image={e.image} jsonLd={eventLd(e, lang, new URL(Astro.url.pathname, Astro.site).href)}>
   <section class="section">
     <div class="wrap">
       <a class="back-link" href={`${s.home}#events`}>{s.event.back}</a>

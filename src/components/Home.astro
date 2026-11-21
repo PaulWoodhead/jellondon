@@ -7,7 +7,7 @@ import ContactForm from './ContactForm.astro';
 import type { Lang } from '../data/events';
 import { upcomingEvents, pastEvents, links, meetupDates } from '../data/events';
 import { t } from '../data/ui';
-import { organizationLd } from '../data/seo';
+import { organizationLd, faqLd } from '../data/seo';
 
 interface Props {
   lang: Lang;
@@ -31,7 +31,7 @@ const dateTiles = meetupDates.map((d) => ({
 }));
 ---
 
-<Base lang={lang} jsonLd={organizationLd(lang, s.siteDescription)}>
+<Base lang={lang} jsonLd={organizationLd(lang, s.siteDescription, [faqLd(s.faq.items)])}>
   <!-- Hero -->
   <section class="hero" id="top">
     <div class="wrap hero__inner">
@@ -174,6 +174,27 @@ const dateTiles = meetupDates.map((d) => ({
         <h2 class="display">{s.about.title}</h2>
         {s.about.paras.map((p) => <p>{p}</p>)}
       </div>
+    </div>
+  </section>
+
+  <!-- FAQ: answers the questions people search for -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">{s.faq.eyebrow}</p>
+      <h2 class="display" style="max-width: 24ch;">{s.faq.title}</h2>
+      <div class="faq">
+        {
+          s.faq.items.map((item) => (
+            <details class="faq__item">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p style="margin-top: 1.5rem;">
+        <a class="btn btn--ghost" href={lang === 'ja' ? '/ja/japan-in-london/' : '/japan-in-london/'}>{s.faq.guideCta}</a>
+      </p>
     </div>
   </section>
 

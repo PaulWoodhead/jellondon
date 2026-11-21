@@ -6,7 +6,12 @@ import { links } from './events';
 export const SITE = 'https://japaneseeventslondon.com';
 const ORG_ID = `${SITE}/#organization`;
 
-export const organizationLd = (lang: Lang, description: string) => ({
+export const faqLd = (items: { q: string; a: string }[]) => ({
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+});
+
+export const organizationLd = (lang: Lang, description: string, extra: object[] = []) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
@@ -38,6 +43,7 @@ export const organizationLd = (lang: Lang, description: string) => ({
       inLanguage: lang === 'ja' ? 'ja' : 'en-GB',
       publisher: { '@id': ORG_ID },
     },
+    ...extra,
   ],
 });
 
