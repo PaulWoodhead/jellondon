@@ -5,6 +5,7 @@ import Poster from './Poster.astro';
 import type { EventItem, Lang } from '../data/events';
 import { isPast, mapsUrl } from '../data/events';
 import { t } from '../data/ui';
+import { eventLd } from '../data/seo';
 
 interface Props {
   lang: Lang;
@@ -17,7 +18,7 @@ const prefix = lang === 'ja' ? '/ja' : '';
 const feedbackHref = `${prefix}/feedback/`;
 ---
 
-<Base lang={lang} title={e.title[lang]} description={e.description[lang]} image={e.image}>
+<Base lang={lang} title={e.title[lang]} description={e.description[lang]} image={e.image} jsonLd={eventLd(e, lang, new URL(Astro.url.pathname, Astro.site).href)}>
   <section class="section">
     <div class="wrap">
       <a class="back-link" href={`${s.home}#events`}>{s.event.back}</a>

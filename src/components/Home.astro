@@ -7,6 +7,7 @@ import ContactForm from './ContactForm.astro';
 import type { Lang } from '../data/events';
 import { upcomingEvents, pastEvents, links, meetupDates } from '../data/events';
 import { t } from '../data/ui';
+import { organizationLd } from '../data/seo';
 
 interface Props {
   lang: Lang;
@@ -30,7 +31,7 @@ const dateTiles = meetupDates.map((d) => ({
 }));
 ---
 
-<Base lang={lang}>
+<Base lang={lang} jsonLd={organizationLd(lang, s.siteDescription)}>
   <!-- Hero -->
   <section class="hero" id="top">
     <div class="wrap hero__inner">
