@@ -58,11 +58,14 @@ Sending options on Netlify (to decide at the start of the build):
 
 - **Look (Paul's feedback 2026-11-20):** keep JEL's red and black elements, on the warmer paulwoodsbooks cream backgrounds, with its chunky borders and buttons.
 
-## Build status (2026-11-20)
-- Astro site built in `src/`. Events live in `src/data/events.ts`, and all other text (EN + JA) lives in `src/data/ui.ts`. Pages: home, 5 event pages, feedback, thanks (each EN + JA), privacy (EN only for now), 404.
-- Forms (all Netlify Forms, `data-netlify="true"`): `feedback`, `updates` (mailing list), `contact`. Sent by fetch in `src/scripts/forms.ts`. In `npm run dev` they only pretend to send.
+## Build status (updated 2026-11-21)
+- Astro site built in `src/`. Events live in `src/data/events.ts` (an event becomes "past" automatically at the next rebuild after its date; `image` is optional and shows a red JEL placeholder until a poster is added). All other text (EN + JA) lives in `src/data/ui.ts`. Pages: home, 7 event pages, feedback, thanks (each EN + JA), privacy (EN only for now), 404.
+- Upcoming events: Christmas Party (8 Dec 2026, Hope and Anchor, Eventbrite tickets; **poster still needed from Paul**) and the monthly meetup (12 Jan 2027, Penderel's Oak).
+- Home page hero (agreed with Paul step by step): "Japanese Events London" on one line as the h1 (red outline, "London" black fill), then the "Enjoy Japan in London" banner with equal space above and below, then "Gigs, culture / & make new friends." (black outline, smaller, two lines matching the intro width), then a 3-paragraph intro (ようこそ, the community, live music/theatre/dance, 18+ and a mix of ages). Top bar: JEL logo plus a red Home button styled like "Join us".
+- Forms (all Netlify Forms, `data-netlify="true"`): `feedback` (lists past events only), `updates` (mailing list), `contact`. Sent by fetch in `src/scripts/forms.ts`. In `npm run dev` they only pretend to send.
 - No Turnstile: Netlify Forms can't check it. Spam protection is a honeypot (`bot-field`) plus Netlify's built-in spam filter.
-- Still to do before going live: connect the repo to Netlify, turn on form detection (Netlify: Project configuration → Forms), add an email notification for form submissions, and have Paul review the wording.
+- **Git and Netlify (2026-11-21):** code is pushed to the private repo `PaulWoodhead/jellondon` (branch main). Paul has linked it to the Netlify site, so **every push now deploys the live site**: confirm with Paul before pushing.
+- **Next session:** check the live deploy; check the forms end to end (form detection on under Project configuration → Forms, email notifications for submissions, a test submission of each form); then have Paul review the feedback and privacy wording.
 
 - **Fonts (decided 2026-11-20): Paul Woods Display with the outlined lettering for headings, buttons and labels.** Dela Gothic One is kept only as the automatic fallback for Japanese characters. Body text: Nunito, with Zen Kaku Gothic New for Japanese. The A/B switcher and the "original" style have been removed.
 
