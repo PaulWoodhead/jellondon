@@ -157,7 +157,6 @@ Add the date (as `YYYY-MM-DD`) to `meetupDates` in `src/data/events.ts`.
 
 ## 7. Still to do
 - Connect the Netlify site to the GitHub repo (`PaulWoodhead/jellondon`), so each push goes live automatically.
-- Delete the old forms from the previous site in Netlify (feedback, event-rsvp, mailing-list) once checked.
 - Turn on email notifications for form submissions, and send a test of each form.
 - Paul to review the feedback form and privacy wording. Translate the privacy page into Japanese.
 - Update the Japanese About section to match the new English text.
