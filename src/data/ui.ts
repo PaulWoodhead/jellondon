@@ -12,7 +12,7 @@ export const ui = {
     siteDescription:
       'Japanese events in London: monthly Japanese–English language exchange meetups, Japanese gigs and live music, and Japanese culture nights. Friendly and open to all (18+).',
     skip: 'Skip to content',
-    nav: { events: 'Events', join: 'New to Events?', about: 'About', links: 'Links', guide: 'Japan in London', contact: 'Contact', feedback: 'Feedback' },
+    nav: { events: 'Events', join: 'New to Events?', about: 'About', links: 'Links', contact: 'Contact', feedback: 'Feedback' },
     joinUs: 'Join us',
     hero: {
       eyebrow: 'ロンドンで日本を楽しもう · Enjoy Japan in London',
@@ -133,7 +133,7 @@ export const ui = {
         },
         {
           q: 'What Japanese culture events are there in London?',
-          a: 'As well as our meetups and gigs, we help with Japanese theatre, dance and cultural events. Our Japan in London guide lists more places to enjoy Japanese culture, from Japan House London to the Kyoto Garden in Holland Park, plus festivals such as Hyper Japan and Japan Matsuri.',
+          a: 'As well as our meetups and gigs, we help with Japanese theatre, dance and cultural events, and the meetup is a great place to hear what’s on around London. Our Links section has friends who share even more Japanese events.',
         },
         {
           q: 'I’ve just moved to London from Japan. Is this for me?',
@@ -141,14 +141,13 @@ export const ui = {
         },
         {
           q: 'Are there Japanese events elsewhere in the UK?',
-          a: 'Our events are in London, but people travel from all over the UK to join us, and visitors from Japan often drop in too. Join the mailing list to hear about special events, and see our Japan in London guide for UK-wide festivals and listings.',
+          a: 'Our events are in London, but people travel from all over the UK to join us, and visitors from Japan often drop in too. Join the mailing list to hear about special events.',
         },
         {
           q: 'How much does it cost, and who can come?',
           a: 'The monthly meetup is a voluntary £1. Gigs are ticketed: prices are on each event page, and advance tickets are usually cheaper. Everyone aged 18 and over is welcome, and there’s always a good mix of ages and backgrounds.',
         },
       ],
-      guideCta: 'Read our Japan in London guide',
     },
     recent: { eyebrow: 'これまでのイベント', title: 'Recent nights' },
     updates: {
@@ -222,7 +221,7 @@ export const ui = {
     siteTitle: 'ロンドンの日本人交流会・日本イベント・ライブ | Japanese Events London',
     siteDescription: 'ロンドンの日本人・日本好きのための交流会とイベント。毎月の日英言語交換ミートアップ(交流会)、日本の音楽ライブ、日本文化イベントを開催。ワーホリ・留学・駐在の方も大歓迎(18歳以上)。',
     skip: '本文へスキップ',
-    nav: { events: 'イベント', join: 'はじめての方へ', about: '主催者について', links: 'リンク', guide: 'ロンドンの日本', contact: 'お問い合わせ', feedback: 'ご感想' },
+    nav: { events: 'イベント', join: 'はじめての方へ', about: '主催者について', links: 'リンク', contact: 'お問い合わせ', feedback: 'ご感想' },
     joinUs: '参加する',
     hero: {
       eyebrow: 'Enjoy Japan in London · ロンドンで日本を楽しもう',
@@ -346,7 +345,7 @@ export const ui = {
         },
         {
           q: 'ロンドンで日本文化に触れられる場所はありますか?',
-          a: 'ガイドページ「ロンドンの日本」で、ジャパン・ハウス・ロンドンやホランドパークの京都庭園、ハイパージャパンやジャパン祭りなどのイベントをご紹介しています。',
+          a: 'ライブや交流会のほか、日本の演劇、ダンス、文化イベントのお手伝いもしています。ロンドンで開催される日本関連イベントの情報は、交流会やリンク集でもご紹介しています。',
         },
         {
           q: 'ロンドン以外のイギリスでも開催していますか?',
@@ -357,7 +356,6 @@ export const ui = {
           a: '月例ミートアップは任意の£1です。ライブはチケット制で、料金は各イベントページに掲載しています(前売りがお得です)。18歳以上ならどなたでも参加でき、幅広い年代の方が集まっています。',
         },
       ],
-      guideCta: 'ガイド「ロンドンの日本」を読む',
     },
     recent: { eyebrow: 'Recent nights', title: 'これまでのイベント' },
     updates: {
