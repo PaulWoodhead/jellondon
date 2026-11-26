@@ -195,7 +195,7 @@ export const isPast = (e: EventItem) => e.date < today;
 
 // Monthly meetup dates (second Tuesday, 7pm) shown as tiles on the home page.
 // Add new dates here; past ones drop off automatically at the next rebuild.
-export const meetupDates = ['2027-01-12', '2027-02-09', '2027-03-09'].filter((d) => d >= today);
+export const meetupDates = ['2027-01-12', '2027-02-09'].filter((d) => d >= today);
 
 /** Newest first */
 export const sortedEvents = [...events].sort((a, b) => b.date.localeCompare(a.date));
