@@ -74,7 +74,7 @@ Sending options on Netlify (to decide at the start of the build):
 - Live as of 2026-11-21: manual deploy of the latest commit (SEO work: FAQ, structured data, sitemap; guide page removed). Netlify Forms has `venue-feedback`, `updates`, `contact`; Paul deleted the old site's forms (`feedback`, `event-rsvp`, `mailing-list`) on 2026-11-21.
 - **Next session:** check the live deploy; check the forms end to end (form detection on under Project configuration → Forms, email notifications for submissions, a test submission of each form); then have Paul review the feedback and privacy wording. The Japanese About section (title and paragraphs) hasn't been updated to match Paul's English changes of 2026-11-21.
 
-- **Fonts (decided 2026-11-20): Paul Woods Display with the outlined lettering for headings, buttons and labels.** Dela Gothic One is kept only as the automatic fallback for Japanese characters. Body text: Nunito, with Zen Kaku Gothic New for Japanese. The A/B switcher and the "original" style have been removed.
+- **Fonts (decided 2026-11-20): Paul Woods Display with the outlined lettering for headings, buttons and labels.** Japanese characters in display text (headings, banner, top bar, buttons, labels) use **Noto Sans JP** (700/900) with `font-feature-settings: 'palt'` for even kana/kanji spacing (2026-11-26, Paul's request: Dela Gothic One was too dense). Zen Kaku Gothic New has no palt, so it's only for body text. Dela Gothic One is the last fallback. Body text: Nunito, with Zen Kaku Gothic New for Japanese. The A/B switcher and the "original" style have been removed.
 
 ## Decisions still to make
 - (None open.)
