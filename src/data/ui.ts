@@ -124,7 +124,7 @@ export const ui = {
           a: 'Our monthly Japanese–English meetup is on the second Tuesday of every month from 7pm, in the basement of Penderel’s Oak, 283–288 High Holborn, WC1V 7HP (Holborn or Chancery Lane stations). No booking needed: drop in any time, and it’s a voluntary £1 towards costs. With 8,500+ members on Meetup, it’s one of the biggest Japanese language exchange groups in London and the UK.',
         },
         {
-          q: 'Is there a Japanese language exchange in London for beginners?',
+          q: 'Is this a Japanese language exchange for beginners?',
           a: 'Yes. Complete beginners, fluent speakers and native Japanese speakers practising their English all come along, so you’ll always find someone at your level. You don’t need to speak any Japanese, and plenty of people come on their own.',
         },
         {
@@ -328,7 +328,7 @@ export const ui = {
           a: '毎月第2火曜日の19時から、ホルボーンのパブ Penderel’s Oak(283–288 High Holborn, WC1V 7HP)の地下で、日英交流会(言語交換ミートアップ)を開催しています。予約不要で途中参加も大歓迎、参加費は任意の£1です。Meetupのメンバーは8,500人以上で、ロンドンでも最大級の日英交流グループです。',
         },
         {
-          q: '英語に自信がなくても参加できますか?',
+          q: '初心者でも参加できる日英言語交換ですか?',
           a: 'もちろんです。英語を練習したい日本人の方、日本語を勉強中の方、ネイティブの方まで、レベルはさまざまです。一人で参加する方もたくさんいます。',
         },
         {
