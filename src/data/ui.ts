@@ -140,10 +140,6 @@ export const ui = {
           a: 'Definitely. Many people on working holiday (Youth Mobility Scheme) visas, students and people who have moved for work come to make friends, practise English and find their feet in London. Come and say こんにちは!',
         },
         {
-          q: 'Are there Japanese events elsewhere in the UK?',
-          a: 'Our events are in London, but people travel from all over the UK to join us, and visitors from Japan often drop in too. Join the mailing list to hear about special events.',
-        },
-        {
           q: 'How much does it cost, and who can come?',
           a: 'The monthly meetup is a voluntary £1. Gigs are ticketed: prices are on each event page, and advance tickets are usually cheaper. Everyone aged 18 and over is welcome, and there’s always a good mix of ages and backgrounds.',
         },
@@ -346,10 +342,6 @@ export const ui = {
         {
           q: 'ロンドンで日本文化に触れられる場所はありますか?',
           a: 'ライブや交流会のほか、日本の演劇、ダンス、文化イベントのお手伝いもしています。ロンドンで開催される日本関連イベントの情報は、交流会やリンク集でもご紹介しています。',
-        },
-        {
-          q: 'ロンドン以外のイギリスでも開催していますか?',
-          a: 'イベントはロンドンで開催していますが、イギリス各地や日本からも参加者が来ています。特別イベントの情報はメーリングリストでお知らせします。',
         },
         {
           q: '参加費や年齢制限は?',
