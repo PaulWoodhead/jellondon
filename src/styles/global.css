@@ -140,6 +140,29 @@ p {
   -webkit-text-stroke-width: 0.09em;
 }
 
+/* Japanese headings: Noto Sans JP at its heaviest (black) weight,
+   a touch lighter than Dela Gothic One so the kanji are less dense.
+   Latin letters stay in Paul Woods Display. */
+h1:lang(ja),
+h2:lang(ja),
+h3:lang(ja),
+h4:lang(ja) {
+  font-family: 'Paul Woods Display', 'Noto Sans JP', 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+/* Even spacing for Japanese display text: "palt" uses each character's own
+   width, so katakana such as ロンドン no longer look wider spaced than kanji. */
+h1:lang(ja),
+h2:lang(ja),
+h3:lang(ja),
+h4:lang(ja),
+.marquee__list:lang(ja),
+.eyebrow:lang(ja) {
+  font-feature-settings: 'palt';
+}
+
 /* Black outline, for use on red backgrounds. */
 .display--ink {
   -webkit-text-stroke-color: var(--ink);
@@ -616,6 +639,15 @@ p {
   margin-inline: 1.6rem;
 }
 
+/* Japanese banner: lighter Noto Sans JP (bold) instead of the very
+   heavy Dela Gothic One, so the kanji read less dense. Latin words such as
+   "Cheers!" stay in Paul Woods Display. */
+.marquee__list:lang(ja) {
+  font-family: 'Paul Woods Display', 'Noto Sans JP', 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
 @keyframes marquee {
   to {
     transform: translateX(-50%);
@@ -850,6 +882,11 @@ a.tag--link:focus-visible {
 }
 
 /* FAQ: open/close questions */
+/* "What's on" starts closer under the scrolling banner */
+#events {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
 /* FAQ sits close under the About section */
 #about {
   padding-bottom: clamp(1.25rem, 3vw, 2rem);
@@ -1643,12 +1680,17 @@ a.tag--link:focus-visible {
   font-size: clamp(2.1rem, 5.2vw, 3.8rem);
 }
 
-/* Top bar in Japanese: kanji need more height and air to read clearly. */
+/* Top bar in Japanese: kanji need more height and air to read clearly.
+   Noto Sans JP (bold) is lighter and more open than Dela Gothic One;
+   Latin words stay in Paul Woods Display. */
 .site-nav:lang(ja),
 .brand .btn:lang(ja),
 .site-header__actions .btn:lang(ja) {
-  font-size: 1.12rem;
-  letter-spacing: 0.06em;
+  font-family: 'Paul Woods Display', 'Noto Sans JP', 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 700;
+  font-size: 1.22rem;
+  letter-spacing: 0.01em;
+  font-feature-settings: 'palt';
 }
 
 .site-nav:lang(ja) {
@@ -1749,6 +1791,10 @@ a.tag--link:focus-visible {
 
 .hero__tagline:lang(ja) {
   font-size: clamp(1.5rem, 3.4vw, 2.45rem);
+  /* Same lighter Japanese lettering as the headings */
+  font-family: 'Paul Woods Display', 'Noto Sans JP', 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 900;
+  font-feature-settings: 'palt';
 }
 
 /* Wide screens: each headline line stays whole, so "& make new friends."
@@ -1792,3 +1838,29 @@ a.tag--link:focus-visible {
     margin-bottom: 2rem;
   }
 }
+
+/* ==========================================================================
+   Japanese pages: one even lettering style everywhere
+   Every label, button and small heading that uses the display font switches
+   its Japanese characters to Noto Sans JP (bold). Noto supports "palt";
+   Zen Kaku Gothic New does not. With "palt"
+   katakana, kana and kanji sit evenly. Latin letters stay in Paul Woods
+   Display. Headings, the banner, the tagline and the top bar have their own
+   rules above.
+   ========================================================================== */
+html:lang(ja) {
+  --font-display: 'Paul Woods Display', 'Noto Sans JP', 'Zen Kaku Gothic New', 'Dela Gothic One', sans-serif;
+}
+
+html:lang(ja) :is(
+  .eyebrow, .arrow-link, .lang-switch, .btn, .pill-tag, .hero__badge,
+  .meetup-dates__title, .date-tile__month, .date-tile__day, .tag,
+  .stat__value, .about__badge, .event-card__title, .back-link, .facts dt,
+  .lineup li, .field legend, .rating__opt span, .field .choice,
+  .site-footer__name, .site-footer__links, .poster-fallback span
+) {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-feature-settings: 'palt';
+}
+
