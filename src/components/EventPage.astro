@@ -36,6 +36,9 @@ const seoKind = {
           <p>
             <span class="tag tag--red">{s.event.kind[e.kind]}</span>
             <span class="tag">{past ? s.event.past : s.event.upcoming}</span>
+            {e.ticketUrl && !past && (
+              <a class="tag tag--link" href={e.ticketUrl} rel="noopener">{s.event.ticketsCta}</a>
+            )}
           </p>
           <h1 class="display">{e.title[lang]}</h1>
 

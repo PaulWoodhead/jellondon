@@ -83,7 +83,7 @@ Sending options on Netlify (to decide at the start of the build):
 - Keyword titles/descriptions (EN + JA, JA targets 日本人 交流会 ロンドン / ワーホリ / 留学 / 駐在). Event page <title> adds "Japanese gig/meetup in London (date)".
 - JSON-LD in `src/data/seo.ts`: Organization + WebSite + FAQPage on home; MusicEvent/SocialEvent per event page (times parsed from `time.en`, UK offset auto); Base.astro takes `jsonLd`, `hasAlt` (false = one language only), `noindex`.
 - Home FAQ section (`#faq`, text in `ui.ts` faq). A "Japan in London" guide page was added then removed at Paul's request (too much for now); it's parked in `design/future/japan-in-london/` with steps to restore it. `sitemap.xml` (src/pages/sitemap.xml.ts) + `public/robots.txt`. Default share image: `/img/jel-circle-logo.png`.
-- Feb and Mar 2027 meetups have their own event entries (meetupUrl = group events page until Paul has the Meetup links). Keep adding an event entry per meetup date.
+- The Feb 2027 meetup has its own event entry (Mar 2027 entry removed at Paul’s request, 2026-11-26) (meetupUrl = group events page until Paul has the Meetup links). Keep adding an event entry per meetup date.
 - FAQ heading is just "FAQ" (JA よくある質問), boxes slim and tight under the heading (Paul, 2026-11-21).
 - Search Console how-to for Paul: Downloads\host search update.docx (Option A: Domain property, TXT record at Fasthosts; Option B: URL prefix + HTML meta tag that Paul pastes to Claude to add to Base.astro).
 - Still to do (Paul): Google Search Console (verify via HTML file or Fasthosts TXT; submit sitemap), Bing Webmaster Tools, site link on Meetup/Instagram/Facebook/Eventbrite, event listings and backlinks.

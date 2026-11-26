@@ -783,6 +783,20 @@ p {
   color: #fff;
 }
 
+/* Clickable tag (e.g. "Get tickets" next to the event labels) */
+a.tag--link {
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+a.tag--link:hover,
+a.tag--link:focus-visible {
+  background: var(--red);
+  border-color: var(--red-deep);
+}
+
 /* Three "what we do" cards: black, white, red */
 .feature-grid {
   display: grid;
@@ -836,6 +850,15 @@ p {
 }
 
 /* FAQ: open/close questions */
+/* FAQ sits close under the About section */
+#about {
+  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+#faq {
+  padding-top: 0;
+}
+
 #faq h2 {
   margin-bottom: 0.15em;
 }
