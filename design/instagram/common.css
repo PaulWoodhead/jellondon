@@ -1,0 +1,8 @@
+@font-face { font-family: 'Paul Woods Display'; src: url('../../public/fonts/PaulWoodsDisplay.woff2') format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body { font-family: 'Paul Woods Display', 'Noto Sans JP', sans-serif; position: relative; }
+.jp { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-feature-settings: 'palt'; }
+.outline-red { color: #fff; -webkit-text-stroke: 0.12em #e61e24; paint-order: stroke fill; text-shadow: 0 0.07em 0 #992525; }
+.outline-ink { color: #fff; -webkit-text-stroke: 0.12em #1f1b18; paint-order: stroke fill; text-shadow: 0 0.07em 0 #1f1b18; }
+.pill { display: inline-block; border-radius: 999px; font-weight: 400; }
