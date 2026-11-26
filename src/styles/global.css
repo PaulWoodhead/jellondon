@@ -329,8 +329,23 @@ h4:lang(ja),
   text-decoration: none;
   border: 3px solid var(--ink);
   border-radius: 999px;
-  padding: 0.38rem 0.85rem;
+  padding: 0 0.85rem;
+  /* Exactly as tall as the "Join us" button (.btn--small: 1.02rem text at
+     line-height 1.1, 0.55rem padding top and bottom, 3px borders). */
+  box-sizing: border-box;
+  height: calc(1.02rem * 1.1 + 1.1rem + 6px);
   background: #fff;
+}
+
+/* "日本語" button on the English pages: same lighter, taller Japanese
+   lettering as the Japanese top bar. */
+.lang-switch:lang(ja) {
+  font-family: 'Paul Woods Display', 'Noto Sans JP', 'Zen Kaku Gothic New', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+  font-feature-settings: 'palt';
+  line-height: 1.2;
 }
 
 .lang-switch:hover {
