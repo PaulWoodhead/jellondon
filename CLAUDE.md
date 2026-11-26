@@ -76,6 +76,8 @@ Sending options on Netlify (to decide at the start of the build):
 
 - **Fonts (decided 2026-11-20): Paul Woods Display with the outlined lettering for headings, buttons and labels.** Japanese characters in display text (headings, banner, top bar, buttons, labels) use **Noto Sans JP** (700/900) with `font-feature-settings: 'palt'` for even kana/kanji spacing (2026-11-26, Paul's request: Dela Gothic One was too dense). Zen Kaku Gothic New has no palt, so it's only for body text. Dela Gothic One is the last fallback. Body text: Nunito, with Zen Kaku Gothic New for Japanese. The A/B switcher and the "original" style have been removed.
 
+- 2026-11-26 session (all live): Mar 2027 meetup event and date tile removed; "Get tickets" tag-button at the top of ticketed upcoming event pages; JA banner words are conversation topics (日本語, 英語, …, Cheers! / 乾杯!); JA hero banner "Enjoy Life in London · ロンドン生活を楽しもう"; tighter home spacing (#events, #join, #about, #faq); FAQ "elsewhere in the UK" removed, beginners and meetup questions reworded. Instagram "new website" post designs (3 options, 1080×1350) in `design/instagram/` (HTML sources, rendered with headless Chrome).
+
 ## Decisions still to make
 - (None open.)
 
