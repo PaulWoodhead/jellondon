@@ -900,6 +900,18 @@ a.tag--link:focus-visible {
 /* "What's on" starts closer under the scrolling banner */
 #events {
   padding-top: clamp(2rem, 4vw, 3rem);
+  /* "Open to all" section starts a little closer underneath */
+  padding-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+#join {
+  padding-top: clamp(2rem, 4vw, 2.75rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* "Hello, I'm Paul" starts closer under the "Open to all" section */
+#about {
+  padding-top: clamp(2rem, 4vw, 2.75rem);
 }
 
 /* FAQ sits close under the About section */
