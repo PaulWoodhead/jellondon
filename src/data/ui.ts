@@ -105,6 +105,17 @@ export const ui = {
           ],
         },
         {
+          icon: '🍣',
+          logo: '/img/best-japanese-logo.png',
+          kicker: 'Best-Japanese',
+          title: 'Your guide to Japanese food, culture and travel',
+          text: 'Guides to the best Japanese restaurants and supermarkets in London, plus recipes, Japan travel tips and a shop.',
+          buttons: [
+            { label: 'Best-Japanese', url: 'https://best-japanese.co.uk/' },
+            { label: 'Instagram', url: 'https://www.instagram.com/best.japanese/' },
+          ],
+        },
+        {
           icon: '📸',
           logo: '/img/london-japanese-events-logo.jpg',
           logoRound: true,
@@ -306,6 +317,17 @@ export const ui = {
           buttons: [
             { label: 'ショップ', url: 'https://www.cakeswithfaces.co.uk/' },
             { label: 'YouTube', url: 'https://www.youtube.com/channel/UCsDpZIHNbwz1kYjtabt8nxQ' },
+          ],
+        },
+        {
+          icon: '🍣',
+          logo: '/img/best-japanese-logo.png',
+          kicker: 'Best-Japanese',
+          title: '日本の食・文化・旅行ガイド',
+          text: 'ロンドンのおすすめ日本食レストランや日系スーパーのガイド、レシピ、日本旅行情報、オンラインショップも。',
+          buttons: [
+            { label: 'Best-Japanese', url: 'https://best-japanese.co.uk/' },
+            { label: 'Instagram', url: 'https://www.instagram.com/best.japanese/' },
           ],
         },
         {

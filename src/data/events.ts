@@ -11,6 +11,7 @@ export interface EventItem {
   date: string; // YYYY-MM-DD
   kind: 'music' | 'meetup';
   image?: string; // poster in public/img/. Leave out until there is one: a JEL placeholder is shown.
+  wideImage?: boolean; // true for a landscape poster: shown whole on cards instead of cropped
   alt?: T;
   title: T;
   dateLabel: T; // short date, e.g. for cards
@@ -19,8 +20,9 @@ export interface EventItem {
   venueArea: string; // e.g. "King’s Cross"
   address: string;
   mapsQuery: string;
-  meetupUrl: string;
+  meetupUrl?: string; // leave out if the event isn't on Meetup (e.g. friends' events)
   ticketUrl?: string; // e.g. Eventbrite, for ticketed nights
+  badge?: T; // extra tag on the event page, e.g. "Charity event"
   description: T;
   lineup?: string[];
 }
@@ -83,6 +85,31 @@ export const events: EventItem[] = [
       ja: 'Gig Connectionと共催する、今年最後のイベントとなるクリスマスパーティー。2026年に参加してくださった皆さまへの感謝を込めて開催します。Eldergarden(UKのELLEGARDENトリビュートバンド)、Squirrel’s Law、Jero +ー、Scramble Gutによるライブ。18歳以上。チケットは早割£8/通常£10で、早割は売り切れが予想されます。',
     },
     lineup: ['Eldergarden', 'Squirrel’s Law', 'Jero +ー', 'Scramble Gut'],
+  },
+  {
+    slug: 'rock-pop-night-2026-12-06',
+    date: '2026-12-06',
+    kind: 'music',
+    image: '/img/rock-pop-night-2026-12-06.jpg',
+    wideImage: true,
+    alt: {
+      en: 'Poster for the Japanese Pop & Rock Night, Stand with Kumamoto, Sunday 6 December 2026 at the Dublin Castle, Camden, doors 7:15pm',
+      ja: '2026年12月6日(日)カムデンのDublin Castleで開催「Japanese Pop & Rock Night — Stand with Kumamoto」のポスター(19:15開場)',
+    },
+    badge: { en: 'Charity event', ja: 'チャリティーイベント' },
+    title: { en: 'Japanese Pop & Rock Night: Stand with Kumamoto', ja: 'Japanese Pop & Rock Night:熊本支援チャリティーライブ' },
+    dateLabel: { en: 'Sun, 6 Dec 2026', ja: '2026年12月6日(日)' },
+    time: { en: 'Sun, 6 Dec 2026 · Doors 7:15pm, music from 7:30pm', ja: '2026年12月6日(日) · 19:15開場/19:30開演' },
+    venue: 'The Dublin Castle',
+    venueArea: 'Camden',
+    address: '94 Parkway, Camden Town, NW1 7AN (Camden Town station)',
+    mapsQuery: 'The Dublin Castle, 94 Parkway, Camden Town, London NW1 7AN',
+    ticketUrl: 'https://wegottickets.com/f/29939',
+    description: {
+      en: 'A charity night organised by our friends at Stand with Kumamoto, with some regular performers from our own events on the bill. All proceeds go to support communities affected by the Kumamoto earthquake. A Japanese pop vs rock showdown, from City Pop to heavy metal shamisen. 18+. Tickets £12 in advance (plus £1.20 booking fee) or £15 on the door.',
+      ja: '私たちの友人「Stand with Kumamoto」が主催するチャリティーライブで、JELのイベントでおなじみの出演者も登場します。収益はすべて熊本地震の被災地支援に寄付されます。シティポップからヘヴィメタル三味線まで、日本のポップとロックの対決をお楽しみください。18歳以上。チケットは前売り£12(別途手数料£1.20)、当日£15です。',
+    },
+    lineup: ['MC Issun Boshi', 'Jero', 'Naomi Suzuki with Press X', 'Ryuichi', 'The Fairlady ZZZZZ'],
   },
   {
     slug: 'music-night-2026-11-03',

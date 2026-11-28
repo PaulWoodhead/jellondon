@@ -36,6 +36,7 @@ const seoKind = {
           <p>
             <span class="tag tag--red">{s.event.kind[e.kind]}</span>
             <span class="tag">{past ? s.event.past : s.event.upcoming}</span>
+            {e.badge && <span class="tag tag--red">{e.badge[lang]}</span>}
             {e.ticketUrl && !past && (
               <a class="tag tag--link" href={e.ticketUrl} rel="noopener">{s.event.ticketsCta}</a>
             )}
@@ -73,19 +74,21 @@ const seoKind = {
             )
           }
 
-          <p>
-            {
-              lang === 'ja' ? (
-                <>
-                  <a href={e.meetupUrl} rel="noopener">Meetup</a>にも掲載しています。
-                </>
-              ) : (
-                <>
-                  {s.event.alsoListed} <a href={e.meetupUrl} rel="noopener">Meetup</a>.
-                </>
-              )
-            }
-          </p>
+          {
+            e.meetupUrl && (
+              <p>
+                {lang === 'ja' ? (
+                  <>
+                    <a href={e.meetupUrl} rel="noopener">Meetup</a>にも掲載しています。
+                  </>
+                ) : (
+                  <>
+                    {s.event.alsoListed} <a href={e.meetupUrl} rel="noopener">Meetup</a>.
+                  </>
+                )}
+              </p>
+            )
+          }
 
           {
             past ? (
@@ -111,7 +114,9 @@ const seoKind = {
                   {e.ticketUrl && (
                     <a class="btn" href={e.ticketUrl} rel="noopener">{s.event.ticketsCta}</a>
                   )}
-                  <a class={e.ticketUrl ? 'btn btn--ghost' : 'btn'} href={e.meetupUrl} rel="noopener">{s.event.rsvpCta}</a>
+                  {e.meetupUrl && (
+                    <a class={e.ticketUrl ? 'btn btn--ghost' : 'btn'} href={e.meetupUrl} rel="noopener">{s.event.rsvpCta}</a>
+                  )}
                 </div>
               </div>
             )

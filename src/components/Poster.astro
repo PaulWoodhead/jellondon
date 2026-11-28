@@ -16,6 +16,7 @@ const { event: e, lang, lazy = false } = Astro.props;
     <img
       src={e.image}
       alt={e.alt?.[lang] ?? e.title[lang]}
+      class={e.wideImage ? 'poster--wide' : undefined}
       width="600"
       height="450"
       loading={lazy ? 'lazy' : undefined}
