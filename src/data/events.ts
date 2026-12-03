@@ -236,4 +236,13 @@ export const links = {
   meetup: 'https://www.meetup.com/japanese-34/',
   instagram: 'https://www.instagram.com/japanese_events_london/',
   facebook: 'https://www.facebook.com/p/Japanese-English-Meetup-London-100048134632550/',
+  instagramMeetup: 'https://www.instagram.com/japanesemeetuplondon/',
 };
+
+/** Our own social accounts, shown as round icons (footer and mailing-list box). */
+export const socials: { kind: 'instagram' | 'facebook' | 'meetup'; short: string; label: string; url: string }[] = [
+  { kind: 'instagram', short: 'JEL', label: '@japanese_events_london', url: links.instagram },
+  { kind: 'instagram', short: 'Japanese​Meetup' /* zero-width space: may break onto two lines in compact rows */, label: '@JapaneseMeetupLondon', url: links.instagramMeetup },
+  { kind: 'facebook', short: 'Facebook', label: 'Japanese-English Meetup London', url: links.facebook },
+  { kind: 'meetup', short: 'Meetup', label: 'Meetup', url: links.meetup },
+];

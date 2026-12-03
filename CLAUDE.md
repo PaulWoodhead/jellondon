@@ -79,6 +79,8 @@ Sending options on Netlify (to decide at the start of the build):
 
 - 2026-11-26 session (all live): Mar 2027 meetup event and date tile removed; "Get tickets" tag-button at the top of ticketed upcoming event pages; JA banner words are conversation topics (日本語, 英語, …, Cheers! / 乾杯!); JA hero banner "Enjoy Life in London · ロンドン生活を楽しもう"; tighter home spacing (#events, #join, #about, #faq); FAQ "elsewhere in the UK" removed, beginners and meetup questions reworded. Instagram "new website" post designs (3 options, 1080×1350) in `design/instagram/` (HTML sources, rendered with headless Chrome).
 
+- 2026-12-03: social links as round logos with short labels (JEL, JapaneseMeetup, Facebook, Meetup) via `src/components/SocialIcons.astro`, list in `socials` in `src/data/events.ts` (adds Instagram @JapaneseMeetupLondon). Shown at the top of the Links section, in the "Come and join us" box and the footer (the last two use `socials--compact`: tighter, "Japanese Meetup" on two lines). Rows are equal-width columns, first circle aligned with the text margin. Home order: About, FAQ (close under About), Links.
+
 ## Decisions still to make
 - (None open.)
 

@@ -33,7 +33,7 @@ export const organizationLd = (lang: Lang, description: string, extra: object[] 
         'Japanese culture',
       ],
       founder: { '@type': 'Person', name: 'Paul Woods' },
-      sameAs: [links.meetup, links.instagram, links.facebook],
+      sameAs: [links.meetup, links.instagram, links.instagramMeetup, links.facebook],
     },
     {
       '@type': 'WebSite',

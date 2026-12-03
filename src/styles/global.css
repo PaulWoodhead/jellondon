@@ -914,13 +914,18 @@ a.tag--link:focus-visible {
   padding-top: clamp(2rem, 4vw, 2.75rem);
 }
 
-/* FAQ sits close under the About section */
+/* FAQ sits close under the About section, then Links (tinted) follows soon after */
 #about {
-  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+  padding-bottom: clamp(0.5rem, 1.5vw, 0.75rem);
 }
 
 #faq {
   padding-top: 0;
+  padding-bottom: clamp(2rem, 4vw, 2.75rem);
+}
+
+#links {
+  padding-top: clamp(2rem, 4vw, 2.75rem);
 }
 
 #faq h2 {
@@ -1648,6 +1653,100 @@ a.tag--link:focus-visible {
   list-style: none;
   padding: 0;
   margin: 0;
+}
+
+/* Round social logos (SocialIcons.astro) */
+/* Equal-width columns, so the circles are evenly spaced whatever the label length */
+.socials {
+  --socials-col: 9rem;
+  display: grid;
+  grid-template-columns: repeat(4, var(--socials-col));
+  gap: 0.75rem 0.5rem;
+  /* first circle (2.75rem) lines up with the text above it */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-left: calc((2.75rem - var(--socials-col)) / 2);
+}
+
+.socials__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.socials__label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.socials__link:hover .socials__label,
+.socials__link:focus-visible .socials__label {
+  text-decoration: underline;
+}
+
+.socials--links {
+  --socials-col: 7.25rem;
+  margin-bottom: 2rem;
+}
+
+/* Footer and mailing-list rows: tighter, "Japanese Meetup" goes on two lines */
+.socials--compact {
+  --socials-col: 5.75rem;
+}
+
+.socials--compact .socials__label {
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 30rem) {
+  .socials {
+    grid-template-columns: repeat(2, var(--socials-col));
+  }
+}
+
+.socials__link:hover,
+.socials__link:focus-visible {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.socials__circle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.socials__link--instagram .socials__circle {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+}
+
+.socials__link--facebook .socials__circle {
+  background: #1877f2;
+}
+
+.socials__link--meetup .socials__circle {
+  background: #f65858;
+}
+
+.socials--footer .socials__circle {
+  border-color: #fff;
+  box-shadow: none;
+}
+
+.join__follow {
+  margin-bottom: 0.75rem;
 }
 
 .site-footer__legal {

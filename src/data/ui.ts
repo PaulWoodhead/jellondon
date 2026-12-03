@@ -160,8 +160,7 @@ export const ui = {
     updates: {
       title: '一緒に楽しもう! Come and join us.',
       text: 'Join the mailing list and we’ll email you when new gigs and meetup dates are announced. No spam, just events.',
-      alsoOn: 'Also on',
-      and: 'and',
+      followUs: 'Follow us on Instagram, Facebook and Meetup:',
       name: 'Name',
       nameHint: 'Optional',
       email: 'Email',
@@ -375,8 +374,7 @@ export const ui = {
     updates: {
       title: '一緒に楽しもう!ぜひご参加ください。',
       text: 'メーリングリストに登録すると、新しいライブやミートアップの日程が決まり次第、メールでお知らせします。届くのはイベント情報だけです。',
-      alsoOn: '',
-      and: '、',
+      followUs: 'Instagram・Facebook・Meetupでも情報を発信しています。',
       name: 'お名前',
       nameHint: '任意',
       email: 'メールアドレス',

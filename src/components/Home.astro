@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import EventCard from './EventCard.astro';
 import UpdatesForm from './UpdatesForm.astro';
 import ContactForm from './ContactForm.astro';
+import SocialIcons from './SocialIcons.astro';
 import type { Lang } from '../data/events';
 import { upcomingEvents, pastEvents, links, meetupDates } from '../data/events';
 import { t } from '../data/ui';
@@ -200,6 +201,7 @@ const dateTiles = meetupDates.map((d) => ({
     <div class="wrap">
       <p class="eyebrow">{s.links.eyebrow}</p>
       <h2 class="display">{s.links.title}</h2>
+      <SocialIcons class="socials--links" />
       <ul class="feature-grid">
         {
           s.links.items.map((l) => (
@@ -249,12 +251,8 @@ const dateTiles = meetupDates.map((d) => ({
       <div>
         <h2 class="display display--ink">{s.updates.title}</h2>
         <p class="lede">{s.updates.text}</p>
-        <p>
-          {s.updates.alsoOn}{' '}
-          <a href={links.instagram} rel="noopener">Instagram</a>{lang === 'ja' ? '、' : ', '}
-          <a href={links.facebook} rel="noopener">Facebook</a>{lang === 'ja' ? '、' : ` ${s.updates.and} `}
-          <a href={links.meetup} rel="noopener">Meetup</a>{lang === 'ja' ? 'でも情報を発信しています。' : '.'}
-        </p>
+        <p class="join__follow">{s.updates.followUs}</p>
+        <SocialIcons class="socials--compact" />
       </div>
       <div class="form-card">
         <UpdatesForm lang={lang} />

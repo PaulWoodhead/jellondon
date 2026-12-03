@@ -3,6 +3,7 @@ import '../styles/global.css';
 import type { Lang } from '../data/events';
 import { t, otherLangPath } from '../data/ui';
 import { links } from '../data/events';
+import SocialIcons from '../components/SocialIcons.astro';
 
 interface Props {
   lang: Lang;
@@ -111,12 +112,10 @@ const feedbackPath = lang === 'ja' ? '/ja/feedback/' : '/feedback/';
           </div>
         </div>
         <ul class="site-footer__links">
-          <li><a href={links.instagram} rel="noopener">Instagram</a></li>
-          <li><a href={links.facebook} rel="noopener">Facebook</a></li>
-          <li><a href={links.meetup} rel="noopener">Meetup</a></li>
           <li><a href={feedbackPath}>{s.nav.feedback}</a></li>
           <li><a href="/privacy/">{s.footer.privacy}</a></li>
         </ul>
+        <SocialIcons class="socials--footer socials--compact" />
       </div>
       <div class="wrap">
         <p class="site-footer__legal">&copy; {new Date().getFullYear()} Japanese Events London</p>
