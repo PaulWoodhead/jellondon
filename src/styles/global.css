@@ -1056,6 +1056,23 @@ a.tag--link:focus-visible {
   object-fit: contain;
 }
 
+/* Book cover: portrait, with a chunky border and shadow like the buttons */
+.link-card__logo--cover {
+  width: 96px;
+  height: auto;
+  aspect-ratio: 300 / 388;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* A red (main) button on the red card would vanish: make it black there */
+.feature:nth-child(3) .btn:not(.btn--ghost) {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 3px 0 var(--red-deep);
+}
+
 .link-card__logo--round {
   border-radius: 50%;
   object-fit: cover;

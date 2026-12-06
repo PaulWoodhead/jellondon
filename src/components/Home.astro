@@ -207,7 +207,11 @@ const dateTiles = meetupDates.map((d) => ({
           s.links.items.map((l) => (
             <li class="feature link-card">
               {l.logo ? (
-                <img class:list={['link-card__logo', { 'link-card__logo--round': l.logoRound }]} src={l.logo} alt="" width="200" height="200" loading="lazy" decoding="async" />
+                l.logoCover ? (
+                  <img class="link-card__logo link-card__logo--cover" src={l.logo} alt={l.logoAlt ?? ''} width="300" height="388" loading="lazy" decoding="async" />
+                ) : (
+                  <img class:list={['link-card__logo', { 'link-card__logo--round': l.logoRound }]} src={l.logo} alt="" width="200" height="200" loading="lazy" decoding="async" />
+                )
               ) : (
                 <span class="feature__icon" aria-hidden="true">{l.icon}</span>
               )}
@@ -216,7 +220,7 @@ const dateTiles = meetupDates.map((d) => ({
               <p>{l.text}</p>
               <div class="btn-row link-card__buttons">
                 {l.buttons.map((b) => (
-                  <a class="btn btn--small btn--ghost" href={b.url} target="_blank" rel="noopener">{b.label}</a>
+                  <a class:list={['btn btn--small', { 'btn--ghost': !b.primary }]} href={b.url} target="_blank" rel="noopener">{b.label}</a>
                 ))}
               </div>
             </li>

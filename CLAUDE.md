@@ -81,6 +81,8 @@ Sending options on Netlify (to decide at the start of the build):
 
 - 2026-12-03: social links as round logos with short labels (JEL, JapaneseMeetup, Facebook, Meetup) via `src/components/SocialIcons.astro`, list in `socials` in `src/data/events.ts` (adds Instagram @JapaneseMeetupLondon). Shown at the top of the Links section, in the "Come and join us" box and the footer (the last two use `socials--compact`: tighter, "Japanese Meetup" on two lines). Rows are equal-width columns, first circle aligned with the text margin. Home order: About, FAQ (close under About), Links.
 
+- 2026-12-06: Paul's book "Japan Colouring Book for Adults" is the 3rd card in the Links section (EN + JA, `s.links.items` in `ui.ts`): cover `public/img/japan-colouring-book.jpg` (300px, from Paulwoodsbooks), main button Amazon UK (https://www.amazon.co.uk/dp/B0HSM2637K), second button paulwoodsbooks.com/books/book-1/. Link items can now have `logoCover`/`logoAlt` (portrait cover) and `primary: true` buttons (solid; black on the red 3rd card).
+
 ## Decisions still to make
 - (None open.)
 

@@ -94,6 +94,19 @@ export const ui = {
           buttons: [{ label: 'JPU Records', url: 'https://jpurecords.com/' }],
         },
         {
+          icon: '🖍️',
+          logo: '/img/japan-colouring-book.jpg',
+          logoCover: true,
+          logoAlt: 'Japan Colouring Book for Adults cover',
+          kicker: 'Paul’s book',
+          title: 'Japan Colouring Book for Adults',
+          text: '40 real places beyond the tourist trail, from torii gates by the sea to festivals and hot springs, each with a short note about the place.',
+          buttons: [
+            { label: 'Buy on Amazon', url: 'https://www.amazon.co.uk/dp/B0HSM2637K', primary: true },
+            { label: 'More about the book', url: 'https://paulwoodsbooks.com/books/book-1/' },
+          ],
+        },
+        {
           icon: '🍰',
           logo: '/img/cakes-with-faces-logo.png',
           kicker: 'Cakes with Faces',
@@ -306,6 +319,19 @@ export const ui = {
           title: '日本の音楽をもっと楽しみたい方に',
           text: '日本のバンドをイギリスに紹介しているロンドンのレーベル。CD、レコード、グッズも販売しています。',
           buttons: [{ label: 'JPU Records', url: 'https://jpurecords.com/' }],
+        },
+        {
+          icon: '🖍️',
+          logo: '/img/japan-colouring-book.jpg',
+          logoCover: true,
+          logoAlt: '『Japan Colouring Book for Adults』表紙',
+          kicker: 'ポールの本',
+          title: '大人のための日本ぬりえ本',
+          text: '観光ルートの一歩先にある、日本の実在する40か所を描いたぬりえ本（英語）。海辺の鳥居からお祭り、温泉まで、各ページに場所の短い紹介付き。',
+          buttons: [
+            { label: 'Amazonで購入', url: 'https://www.amazon.co.uk/dp/B0HSM2637K', primary: true },
+            { label: '本の詳細', url: 'https://paulwoodsbooks.com/books/book-1/' },
+          ],
         },
         {
           icon: '🍰',
