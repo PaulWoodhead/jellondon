@@ -1,5 +1,6 @@
 ---
-import type { EventItem, Lang } from '../data/events';
+import { isPast, type EventItem, type Lang } from '../data/events';
+import { t } from '../data/ui';
 import Poster from './Poster.astro';
 
 interface Props {
@@ -11,7 +12,10 @@ const href = `${lang === 'ja' ? '/ja' : ''}/events/${e.slug}/`;
 ---
 
 <a class="event-card" href={href}>
-  <Poster event={e} lang={lang} lazy />
+  <span class="event-card__poster">
+    <Poster event={e} lang={lang} lazy />
+    {e.soldOut && !isPast(e) && <span class="sold-out-banner">{t(lang).event.soldOut}</span>}
+  </span>
   <span class="event-card__body">
     <span class="event-card__date">{e.dateLabel[lang]}</span>
     <span class="event-card__title">{e.title[lang]}</span>

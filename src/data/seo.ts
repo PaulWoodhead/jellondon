@@ -102,7 +102,7 @@ export const eventLd = (e: EventItem, lang: Lang, pageUrl: string) => {
     organizer: { '@type': 'Organization', '@id': ORG_ID, name: 'Japanese Events London', url: `${SITE}/` },
     ...(e.lineup?.length ? { performer: e.lineup.map((name) => ({ '@type': 'MusicGroup', name })) } : {}),
     ...(e.ticketUrl
-      ? { offers: { '@type': 'Offer', url: e.ticketUrl, availability: 'https://schema.org/InStock', priceCurrency: 'GBP' } }
+      ? { offers: { '@type': 'Offer', url: e.ticketUrl, availability: e.soldOut ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock', priceCurrency: 'GBP' } }
       : {}),
   };
 };

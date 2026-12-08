@@ -1201,6 +1201,71 @@ a.tag--link:focus-visible {
   background: #000;
 }
 
+/* Poster wrapper, so a "Sold out" banner can sit over the picture */
+.event-card__poster {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.event-card__poster img {
+  display: block;
+}
+
+/* Red "Sold out" banner across the poster (events with soldOut: true) */
+.sold-out-banner {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 50%;
+  transform: translateY(-50%) rotate(-8deg);
+  padding: 0.35rem 0 0.45rem;
+  background: var(--red);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  -webkit-text-stroke: 0.04em var(--red-deep);
+  text-shadow: 0 0.07em 0 var(--red-deep);
+  pointer-events: none;
+}
+
+/* Green tinsel above and below the banner: layered stripes for the strands,
+   a few white sparkles, and a spiky (zigzag) edge on both sides. */
+.sold-out-banner::before,
+.sold-out-banner::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background:
+    radial-gradient(circle at 30% 40%, #fff 0 1px, transparent 1.5px) 0 0 / 23px 14px,
+    radial-gradient(circle at 70% 60%, #eaffd0 0 1px, transparent 1.5px) 0 0 / 37px 14px,
+    repeating-linear-gradient(62deg, #1d6a1f 0 2px, #3fa83a 2px 4px, #7fd957 4px 5px, #2b8a2c 5px 7px),
+    repeating-linear-gradient(-58deg, rgba(150, 240, 100, 0.55) 0 1px, transparent 1px 6px);
+  background-blend-mode: normal, normal, normal, screen;
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 7px 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 7px 51% repeat-x;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 7px 51% repeat-x,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 7px 51% repeat-x;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.35));
+}
+
+.sold-out-banner::before {
+  top: -9px;
+}
+
+.sold-out-banner::after {
+  bottom: -9px;
+}
+
 /* Landscape posters: show the whole poster on cards, not a cropped middle */
 .event-card img.poster--wide {
   object-fit: contain;
@@ -2005,7 +2070,7 @@ html:lang(ja) :is(
   .eyebrow, .arrow-link, .lang-switch, .btn, .pill-tag, .hero__badge,
   .meetup-dates__title, .date-tile__month, .date-tile__day, .tag,
   .stat__value, .about__badge, .event-card__title, .back-link, .facts dt,
-  .lineup li, .field legend, .rating__opt span, .field .choice,
+  .lineup li, .sold-out-banner, .field legend, .rating__opt span, .field .choice,
   .site-footer__name, .site-footer__links, .poster-fallback span
 ) {
   font-weight: 700;

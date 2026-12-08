@@ -37,7 +37,8 @@ const seoKind = {
             <span class="tag tag--red">{s.event.kind[e.kind]}</span>
             <span class="tag">{past ? s.event.past : s.event.upcoming}</span>
             {e.badge && <span class="tag tag--red">{e.badge[lang]}</span>}
-            {e.ticketUrl && !past && (
+            {e.soldOut && !past && <span class="tag tag--red">{s.event.soldOut}</span>}
+            {e.ticketUrl && !past && !e.soldOut && (
               <a class="tag tag--link" href={e.ticketUrl} rel="noopener">{s.event.ticketsCta}</a>
             )}
           </p>
@@ -109,12 +110,12 @@ const seoKind = {
             ) : (
               <div class="box">
                 <h2 style="font-size: 1.4rem;">{s.event.rsvpTitle}</h2>
-                <p>{e.ticketUrl ? s.event.ticketsText : s.event.rsvpText}</p>
+                <p>{e.soldOut ? s.event.soldOutText : e.ticketUrl ? s.event.ticketsText : s.event.rsvpText}</p>
                 <div class="btn-row">
-                  {e.ticketUrl && (
+                  {e.ticketUrl && !e.soldOut && (
                     <a class="btn" href={e.ticketUrl} rel="noopener">{s.event.ticketsCta}</a>
                   )}
-                  {e.meetupUrl && (
+                  {e.meetupUrl && !e.soldOut && (
                     <a class={e.ticketUrl ? 'btn btn--ghost' : 'btn'} href={e.meetupUrl} rel="noopener">{s.event.rsvpCta}</a>
                   )}
                 </div>

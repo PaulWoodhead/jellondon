@@ -225,6 +225,8 @@ export const ui = {
       rsvpCta: 'RSVP on Meetup',
       ticketsText: 'Get your ticket in advance: it’s cheaper, and nights can sell out.',
       ticketsCta: 'Get tickets',
+      soldOut: 'Sold out',
+      soldOutText: 'Sorry, this night has sold out. Follow us for the next one!',
     },
     footer: {
       tagline: 'Japanese gigs, culture & language exchange in London · Open to all',
@@ -452,6 +454,8 @@ export const ui = {
       rsvpCta: 'Meetupで出欠登録',
       ticketsText: '前売りチケットがお得です。売り切れることもあるので、お早めにどうぞ。',
       ticketsCta: 'チケットを購入',
+      soldOut: '完売',
+      soldOutText: '申し訳ありません、チケットは完売しました。次回のイベントもお楽しみに!',
     },
     footer: {
       tagline: 'ロンドンで日本のライブ、文化、言語交換を · どなたでも歓迎',

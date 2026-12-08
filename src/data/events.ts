@@ -22,6 +22,7 @@ export interface EventItem {
   mapsQuery: string;
   meetupUrl?: string; // leave out if the event isn't on Meetup (e.g. friends' events)
   ticketUrl?: string; // e.g. Eventbrite, for ticketed nights
+  soldOut?: boolean; // true once tickets have sold out: hides the ticket buttons and shows a "Sold out" tag
   badge?: T; // extra tag on the event page, e.g. "Charity event"
   description: T;
   lineup?: string[];
@@ -66,10 +67,10 @@ export const events: EventItem[] = [
     slug: 'christmas-party-2026-12-08',
     date: '2026-12-08',
     kind: 'music',
-    image: '/img/christmas-party-2026.jpg',
+    image: '/img/christmas-party-2026-sold-out.jpg',
     alt: {
-      en: 'Poster for the Christmas Party, Tuesday 8 December 2026 at the Hope & Anchor: live music from Eldergarden, Squirrel’s Law, Jero +ー and Scramble Gut',
-      ja: '2026年12月8日(火)Hope & Anchorでのクリスマスパーティーのポスター:Eldergarden、Squirrel’s Law、Jero +ー、Scramble Gutが出演',
+      en: 'Poster for the Christmas Party, Tuesday 8 December 2026 at the Hope & Anchor, marked “Sorry, sold out”: live music from Eldergarden, Squirrel’s Law, Jero +ー and Scramble Gut',
+      ja: '2026年12月8日(火)Hope & Anchorでのクリスマスパーティーのポスター(「完売」の表示入り):Eldergarden、Squirrel’s Law、Jero +ー、Scramble Gutが出演',
     },
     title: { en: 'Christmas Party 2026', ja: 'クリスマスパーティー2026' },
     dateLabel: { en: 'Tue, 8 Dec 2026', ja: '2026年12月8日(火)' },
@@ -80,9 +81,10 @@ export const events: EventItem[] = [
     mapsQuery: 'The Hope and Anchor, 207 Upper St, Islington, N1 1RL, London',
     meetupUrl: 'https://www.meetup.com/japanese-34/events/317441884/',
     ticketUrl: 'https://www.eventbrite.co.uk/e/gig-connection-christmas-party-2026-tickets-2003377950379',
+    soldOut: true,
     description: {
-      en: 'Our Christmas party and last night of the year, with Gig Connection: a thank-you to everyone who came along in 2026. Live music from Eldergarden (a UK Ellegarden tribute), Squirrel’s Law, Jero +ー and Scramble Gut. 18+. Tickets £8 early bird / £10, and early-bird tickets are likely to sell out.',
-      ja: 'Gig Connectionと共催する、今年最後のイベントとなるクリスマスパーティー。2026年に参加してくださった皆さまへの感謝を込めて開催します。Eldergarden(UKのELLEGARDENトリビュートバンド)、Squirrel’s Law、Jero +ー、Scramble Gutによるライブ。18歳以上。チケットは早割£8/通常£10で、早割は売り切れが予想されます。',
+      en: 'Our Christmas party and last night of the year, with Gig Connection: a thank-you to everyone who came along in 2026. Live music from Eldergarden (a UK Ellegarden tribute), Squirrel’s Law, Jero +ー and Scramble Gut. 18+. This night has now sold out: thank you to everyone who got a ticket!',
+      ja: 'Gig Connectionと共催する、今年最後のイベントとなるクリスマスパーティー。2026年に参加してくださった皆さまへの感謝を込めて開催します。Eldergarden(UKのELLEGARDENトリビュートバンド)、Squirrel’s Law、Jero +ー、Scramble Gutによるライブ。18歳以上。チケットは完売しました。お買い求めいただいた皆さま、ありがとうございます!',
     },
     lineup: ['Eldergarden', 'Squirrel’s Law', 'Jero +ー', 'Scramble Gut'],
   },
