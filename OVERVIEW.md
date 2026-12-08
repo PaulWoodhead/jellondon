@@ -92,6 +92,8 @@ Not stored in GitHub: `dist/` (the built site, made fresh each time), `node_modu
 Each event is one block in `src/data/events.ts`: date, titles in both languages, venue, address, Meetup and ticket links, description, line-up and poster.
 - **Upcoming or past is automatic.** Each time the site is built, events whose date has gone by move from "Upcoming events" to "Recent nights". Because of this, the site should be rebuilt after each event.
 - **No poster yet?** Leave the poster out and a red JEL placeholder is shown.
+- **Sold out?** Add `soldOut: true` to the event. The event page then shows a red "Sold out" tag and hides the ticket and RSVP buttons, the event card on the home page gets a "SOLD OUT" banner with green tinsel, and a red notice bar appears at the top of every page. The notice bar hides itself the day after the event.
+- **Bold words** in a description: put two stars each side, like `**This night has now sold out**`.
 - **Monthly meetup dates** (`meetupDates`, near the bottom of the same file) appear as the little calendar tiles. Past dates drop off automatically.
 
 ### Bilingual text
