@@ -1234,10 +1234,74 @@ a.tag--link:focus-visible {
   pointer-events: none;
 }
 
+/* Notice bar at the very top of every page (e.g. "Christmas Party has now sold out") */
+.notice-bar {
+  position: relative;
+  z-index: 60; /* above the sticky header, so the tinsel shows */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.8rem;
+  padding: 0.6rem 1rem 0.8rem;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.notice-bar > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notice-bar:hover {
+  color: #fff;
+  background: var(--red-deep);
+}
+
+.notice-bar__tag {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.1rem 0.6rem;
+  border: 2px solid #fff;
+  border-radius: 999px;
+}
+
+.notice-bar__more {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Phones: smaller text; the whole bar is a link, so "More info" can go */
+@media (max-width: 600px) {
+  .notice-bar {
+    font-size: 0.85rem;
+    gap: 0.3rem 0.6rem;
+  }
+  .notice-bar__more {
+    display: none;
+  }
+}
+
+/* Tinsel along the bottom of the notice bar */
+.notice-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 14px;
+  z-index: 1;
+}
+
 /* Green tinsel above and below the banner: layered stripes for the strands,
    a few white sparkles, and a spiky (zigzag) edge on both sides. */
 .sold-out-banner::before,
-.sold-out-banner::after {
+.sold-out-banner::after,
+.notice-bar::after {
   content: '';
   position: absolute;
   left: 0;
@@ -2070,7 +2134,7 @@ html:lang(ja) :is(
   .eyebrow, .arrow-link, .lang-switch, .btn, .pill-tag, .hero__badge,
   .meetup-dates__title, .date-tile__month, .date-tile__day, .tag,
   .stat__value, .about__badge, .event-card__title, .back-link, .facts dt,
-  .lineup li, .sold-out-banner, .field legend, .rating__opt span, .field .choice,
+  .lineup li, .sold-out-banner, .notice-bar__tag, .field legend, .rating__opt span, .field .choice,
   .site-footer__name, .site-footer__links, .poster-fallback span
 ) {
   font-weight: 700;

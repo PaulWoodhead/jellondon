@@ -83,7 +83,7 @@ Sending options on Netlify (to decide at the start of the build):
 
 - 2026-12-06: Paul's book "Japan Colouring Book for Adults" is the 3rd card in the Links section (EN + JA, `s.links.items` in `ui.ts`): cover `public/img/japan-colouring-book.jpg` (300px, from Paulwoodsbooks), main button Amazon UK (https://www.amazon.co.uk/dp/B0HSM2637K), second button paulwoodsbooks.com/books/book-1/. Link items can now have `logoCover`/`logoAlt` (portrait cover) and `primary: true` buttons (solid; black on the red 3rd card).
 
-- 2026-12-08: Christmas Party sold out. New optional `soldOut: true` on an event (src/data/events.ts): red "Sold out"/完売 tag on the event page, hides Get tickets and RSVP buttons, shows a sold-out message, SEO availability SoldOut, and a tilted red "SOLD OUT" banner with green CSS tinsel over the poster on home-page event cards (`.sold-out-banner` in global.css; only while upcoming). Poster swapped to `public/img/christmas-party-2026-sold-out.jpg`.
+- 2026-12-08: Christmas Party sold out. New optional `soldOut: true` on an event (src/data/events.ts): red "Sold out"/完売 tag on the event page, hides Get tickets and RSVP buttons, shows a sold-out message, SEO availability SoldOut, and a tilted red "SOLD OUT" banner with green CSS tinsel over the poster on home-page event cards (`.sold-out-banner` in global.css; only while upcoming). Poster swapped to `public/img/christmas-party-2026-sold-out.jpg`. Also: a red notice bar with tinsel at the top of every page for upcoming soldOut events (Base.astro, `.notice-bar`; `src/scripts/notice.ts` hides it after the event date, London time, without a rebuild). Descriptions support `**bold**` (plainText() strips it for meta/SEO).
 
 ## Decisions still to make
 - (None open.)

@@ -226,6 +226,8 @@ export const ui = {
       ticketsText: 'Get your ticket in advance: it’s cheaper, and nights can sell out.',
       ticketsCta: 'Get tickets',
       soldOut: 'Sold out',
+      soldOutNotice: 'has now sold out. Thank you, everyone!',
+      soldOutNoticeCta: 'More info',
       soldOutText: 'Sorry, this night has sold out. Follow us for the next one!',
     },
     footer: {
@@ -455,6 +457,8 @@ export const ui = {
       ticketsText: '前売りチケットがお得です。売り切れることもあるので、お早めにどうぞ。',
       ticketsCta: 'チケットを購入',
       soldOut: '完売',
+      soldOutNotice: 'は完売しました。ありがとうございます!',
+      soldOutNoticeCta: '詳しく見る',
       soldOutText: '申し訳ありません、チケットは完売しました。次回のイベントもお楽しみに!',
     },
     footer: {

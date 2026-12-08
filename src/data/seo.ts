@@ -1,7 +1,7 @@
 // Structured data (schema.org JSON-LD) that helps Google understand the site:
 // who runs it, and each event's date, venue and tickets (for Google's event listings).
 import type { EventItem, Lang } from './events';
-import { links } from './events';
+import { links, plainText } from './events';
 
 export const SITE = 'https://japaneseeventslondon.com';
 const ORG_ID = `${SITE}/#organization`;
@@ -80,7 +80,7 @@ export const eventLd = (e: EventItem, lang: Lang, pageUrl: string) => {
     '@context': 'https://schema.org',
     '@type': e.kind === 'music' ? 'MusicEvent' : 'SocialEvent',
     name: e.title[lang],
-    description: e.description[lang],
+    description: plainText(e.description[lang]),
     url: pageUrl,
     startDate: start,
     ...(end && end > start ? { endDate: end } : {}),

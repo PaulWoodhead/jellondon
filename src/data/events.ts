@@ -24,7 +24,7 @@ export interface EventItem {
   ticketUrl?: string; // e.g. Eventbrite, for ticketed nights
   soldOut?: boolean; // true once tickets have sold out: hides the ticket buttons and shows a "Sold out" tag
   badge?: T; // extra tag on the event page, e.g. "Charity event"
-  description: T;
+  description: T; // wrap words in **double stars** to make them bold on the event page
   lineup?: string[];
 }
 
@@ -83,8 +83,8 @@ export const events: EventItem[] = [
     ticketUrl: 'https://www.eventbrite.co.uk/e/gig-connection-christmas-party-2026-tickets-2003377950379',
     soldOut: true,
     description: {
-      en: 'Our Christmas party and last night of the year, with Gig Connection: a thank-you to everyone who came along in 2026. Live music from Eldergarden (a UK Ellegarden tribute), Squirrel’s Law, Jero +ー and Scramble Gut. 18+. This night has now sold out: thank you to everyone who got a ticket!',
-      ja: 'Gig Connectionと共催する、今年最後のイベントとなるクリスマスパーティー。2026年に参加してくださった皆さまへの感謝を込めて開催します。Eldergarden(UKのELLEGARDENトリビュートバンド)、Squirrel’s Law、Jero +ー、Scramble Gutによるライブ。18歳以上。チケットは完売しました。お買い求めいただいた皆さま、ありがとうございます!',
+      en: 'Our Christmas party and last night of the year, with Gig Connection: a thank-you to everyone who came along in 2026. Live music from Eldergarden (a UK Ellegarden tribute), Squirrel’s Law, Jero +ー and Scramble Gut. 18+. **This night has now sold out**: thank you to everyone who got a ticket!',
+      ja: 'Gig Connectionと共催する、今年最後のイベントとなるクリスマスパーティー。2026年に参加してくださった皆さまへの感謝を込めて開催します。Eldergarden(UKのELLEGARDENトリビュートバンド)、Squirrel’s Law、Jero +ー、Scramble Gutによるライブ。18歳以上。**チケットは完売しました。**お買い求めいただいた皆さま、ありがとうございます!',
     },
     lineup: ['Eldergarden', 'Squirrel’s Law', 'Jero +ー', 'Scramble Gut'],
   },
@@ -219,6 +219,9 @@ export const events: EventItem[] = [
 
 // London date "today" at build time, as YYYY-MM-DD.
 const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date());
+
+// Description without the ** bold markers, for search engines and link previews.
+export const plainText = (s: string) => s.replace(/\*\*/g, '');
 
 export const isPast = (e: EventItem) => e.date < today;
 

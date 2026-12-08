@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Poster from './Poster.astro';
 import type { EventItem, Lang } from '../data/events';
-import { isPast, mapsUrl } from '../data/events';
+import { isPast, mapsUrl, plainText } from '../data/events';
 import { t } from '../data/ui';
 import { eventLd } from '../data/seo';
 
@@ -22,7 +22,7 @@ const seoKind = {
 };
 ---
 
-<Base lang={lang} title={`${e.title[lang]} | ${seoKind[lang][e.kind]} (${e.dateLabel[lang]})`} description={e.description[lang]} image={e.image} jsonLd={eventLd(e, lang, new URL(Astro.url.pathname, Astro.site).href)}>
+<Base lang={lang} title={`${e.title[lang]} | ${seoKind[lang][e.kind]} (${e.dateLabel[lang]})`} description={plainText(e.description[lang])} image={e.image} jsonLd={eventLd(e, lang, new URL(Astro.url.pathname, Astro.site).href)}>
   <section class="section">
     <div class="wrap">
       <a class="back-link" href={`${s.home}#events`}>{s.event.back}</a>
@@ -60,7 +60,7 @@ const seoKind = {
             </div>
           </dl>
 
-          <p>{e.description[lang]}</p>
+          <p>{e.description[lang].split('**').map((part, i) => (i % 2 ? <strong>{part}</strong> : part))}</p>
 
           {
             e.lineup && (
