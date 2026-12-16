@@ -582,6 +582,42 @@ h4:lang(ja),
   transform: rotate(-4deg);
 }
 
+/* Instagram button, top right edge of the red circle */
+.hero__insta {
+  position: absolute;
+  z-index: 2;
+  top: -1%;
+  right: -3%;
+  transition: transform 0.15s ease;
+}
+
+.hero__insta:hover,
+.hero__insta:focus-visible {
+  transform: scale(1.1) rotate(6deg);
+}
+
+.hero__insta .socials__circle {
+  width: 5.6rem;
+  height: 5.6rem;
+}
+
+.hero__insta svg {
+  width: 3.2rem;
+  height: 3.2rem;
+}
+
+@media (max-width: 820px) {
+  .hero__insta .socials__circle {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+
+  .hero__insta svg {
+    width: 2.45rem;
+    height: 2.45rem;
+  }
+}
+
 .hero__badge {
   position: absolute;
   left: -0.5rem;

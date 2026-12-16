@@ -60,6 +60,22 @@ const dateTiles = meetupDates.map((d) => ({
         <div class="sun">
           <img src="/img/logo-mark.png" alt="" width="192" height="192" />
         </div>
+        <a
+          class="hero__insta socials__link--instagram"
+          href={links.instagram}
+          target="_blank"
+          rel="noopener"
+          aria-label="Instagram: @japanese_events_london"
+          title="@japanese_events_london"
+        >
+          <span class="socials__circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="4.5" />
+              <circle cx="12" cy="12" r="3.6" />
+              <circle cx="16.9" cy="7.1" r="1" fill="#fff" stroke="none" />
+            </svg>
+          </span>
+        </a>
         <p class="hero__badge">{s.hero.badge}</p>
       </div>
     </div>
