@@ -11,6 +11,13 @@ export const ui = {
     siteTitle: 'Japanese Events London | Japanese Meetups, Gigs & Culture in London',
     siteDescription:
       'Japanese events in London: monthly Japanese–English language exchange meetups, Japanese gigs and live music, and Japanese culture nights. Friendly and open to all (18+).',
+    // Seasonal greetings: dates are in public/christmas.js
+    season: {
+      christmas: 'Merry Christmas!',
+      newYear: 'Happy New Year!',
+      christmasFooter: 'Wishing you a merry Christmas and a happy New Year!',
+      newYearFooter: 'Happy New Year! We hope to see you at an event in 2027.',
+    },
     skip: 'Skip to content',
     nav: { events: 'Events', join: 'New to Events?', about: 'About', links: 'Links', contact: 'Contact', feedback: 'Feedback' },
     joinUs: 'Join us',
@@ -243,6 +250,13 @@ export const ui = {
     otherLangName: '英語',
     siteTitle: 'ロンドンの日本人交流会・日本イベント・ライブ | Japanese Events London',
     siteDescription: 'ロンドンの日本人・日本好きのための交流会とイベント。毎月の日英言語交換ミートアップ(交流会)、日本の音楽ライブ、日本文化イベントを開催。ワーホリ・留学・駐在の方も大歓迎(18歳以上)。',
+    // Seasonal greetings: dates are in public/christmas.js
+    season: {
+      christmas: 'メリークリスマス！',
+      newYear: '明けましておめでとうございます！',
+      christmasFooter: 'メリークリスマス！どうぞよいお年をお迎えください。',
+      newYearFooter: '明けましておめでとうございます。2027年もイベントでお会いできるのを楽しみにしています。',
+    },
     skip: '本文へスキップ',
     nav: { events: 'イベント', join: 'はじめての方へ', about: '主催者について', links: 'リンク', contact: 'お問い合わせ', feedback: 'ご感想' },
     joinUs: '参加する',

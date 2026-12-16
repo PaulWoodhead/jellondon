@@ -159,6 +159,14 @@ Claude always checks with Paul before anything goes live.
 2. Put the poster in `public/img/` and add its name to the event.
 3. Preview, then save and put live as above.
 
+### Christmas and New Year touches
+These switch by themselves, using the date on each visitor's device:
+- **Until 31 December 2026:** Christmas decorations and a Merry Christmas greeting.
+- **1 to 7 January 2027:** decorations gone, with a Happy New Year greeting.
+- **From 8 January 2027:** back to normal.
+
+To see the New Year version early, open http://localhost:4321/#new-year and refresh. The dates are in `public/christmas.js` and the greetings (English and Japanese) are under `season` in `src/data/ui.ts`.
+
 ### Adding monthly meetup dates
 Add the date (as `YYYY-MM-DD`) to `meetupDates` in `src/data/events.ts` for the calendar tiles, and copy a monthly meetup block in the same file so the date also gets its own event page (good for Google).
 

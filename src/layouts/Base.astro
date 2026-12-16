@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/christmas.css';
 import type { Lang } from '../data/events';
 import { t, otherLangPath } from '../data/ui';
 import { links, upcomingEvents } from '../data/events';
@@ -51,6 +52,7 @@ const feedbackPath = lang === 'ja' ? '/ja/feedback/' : '/feedback/';
       )
     }
     <link rel="icon" href="/img/favicon.png" type="image/png" />
+    <script is:inline src="/christmas.js"></script>
     <meta name="theme-color" content="#faf3e3" />
 
     <meta property="og:type" content="website" />
@@ -128,6 +130,8 @@ const feedbackPath = lang === 'ja' ? '/ja/feedback/' : '/feedback/';
         <SocialIcons class="socials--footer socials--compact" />
       </div>
       <div class="wrap">
+        <p class="site-footer__season christmas-only">{s.season.christmasFooter}</p>
+        <p class="site-footer__season new-year-only">{s.season.newYearFooter}</p>
         <p class="site-footer__legal">&copy; {new Date().getFullYear()} Japanese Events London</p>
       </div>
     </footer>

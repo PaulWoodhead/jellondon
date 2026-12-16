@@ -85,6 +85,13 @@ Sending options on Netlify (to decide at the start of the build):
 
 - 2026-12-08: Christmas Party sold out. New optional `soldOut: true` on an event (src/data/events.ts): red "Sold out"/完売 tag on the event page, hides Get tickets and RSVP buttons, shows a sold-out message, SEO availability SoldOut, and a tilted red "SOLD OUT" banner with green CSS tinsel over the poster on home-page event cards (`.sold-out-banner` in global.css; only while upcoming). Poster swapped to `public/img/christmas-party-2026-sold-out.jpg`. Also: a red notice bar with tinsel at the top of every page for upcoming soldOut events (Base.astro, `.notice-bar`; `src/scripts/notice.ts` hides it after the event date, London time, without a rebuild). Descriptions support `**bold**` (plainText() strips it for meta/SEO).
 
+- 2026-12-16 (**built locally, NOT yet committed, pushed or deployed; Paul is testing it first**): Christmas and New Year touches, matching paulwoodsbooks.com. `public/christmas.js` puts a class on `<html>` by the visitor's local date, so the changeovers need no rebuild or deploy:
+  - `christmas` until the end of 31 Dec 2026: lights under the header, Santa hat on the JEL logo, snow and a "Merry Christmas!" tag in the hero, Santa and holly on the "Open to all" cards (`#join`), bells on the mailing list form, snowy tree scene above the footer, footer greeting.
+  - `new-year` from 1 to 7 Jan 2027: only a "Happy New Year!" tag in the hero and a footer greeting. From 8 Jan the site is back to normal.
+  - Preview New Year early: add `#new-year` to the address and refresh.
+  - Look: `src/styles/christmas.css`. Pictures: `public/christmas/`. Greetings (EN + JA): `season` in `src/data/ui.ts`. The Japanese wording was written by Claude, so Paul should check it.
+  - To release: commit, git push, `npm run build`, then `netlify deploy --prod --dir dist` (git push and deploy as separate commands), then check the live site and update this note.
+
 ## Decisions still to make
 - (None open.)
 
